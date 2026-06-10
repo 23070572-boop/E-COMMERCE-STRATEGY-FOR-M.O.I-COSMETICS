@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.O.I Cosmetics | Your Beauty, Your Style</title>
+  <!-- Meta SEO -->
+  <meta name="description" content="Discover M.O.I Cosmetics, Vietnam's most beloved premium cosmetics brand. Shop lipsticks, compact cushions, and skincare inspired by Korean beauty.">
+  <meta name="keywords" content="M.O.I Cosmetics, Ho Ngoc Ha, lipstick, compact foundation, cushion, makeup Vietnam">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moiBackground: '#FBF4F0',
+            moiPink: '#FADADD',
+            moiRose: '#E76E79',
+            moiBronze: '#8E593E',
+            moiText: '#262626',
+          },
+          fontFamily: {
+            playfair: ['"Cormorant Garamond"', 'serif'],
+            montserrat: ['Outfit', 'sans-serif'],
+          },
+          boxShadow: {
+            premium: '0 10px 30px -10px rgba(142, 89, 62, 0.15)',
+            glow: '0 0 15px rgba(231, 110, 121, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply bg-moiBackground text-moiText font-montserrat antialiased;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        @apply font-playfair;
+      }
+      input, textarea, select, button, label {
+        @apply font-montserrat;
+      }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #FBF4F0;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E76E79;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar overflow-x-hidden">
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <div class="bg-gradient-to-r from-moiRose via-moiBronze to-moiRose text-white text-xs py-2 px-4 text-center font-medium tracking-wider relative overflow-hidden select-none z-50">
+    <div id="announcement-slider" class="transition-transform duration-500 ease-in-out flex justify-center items-center gap-2">
+      <span class="inline-flex items-center gap-1.5">
+        <i data-lucide="truck" class="w-4 h-4"></i> 
+        FREE SHIPPING ON ORDERS OVER 50F0K
+      </span>
+    </div>
+  </div>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-moiPink/30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="lg:hidden text-moiText hover:text-moiRose p-2 focus:outline-none" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Brand Logo (Custom Premium Inline SVG silhouette) -->
+        <a href="#home" class="flex items-center gap-1.5 group select-none">
+          <img src="assets/logo.png" alt="M.O.I Cosmetics Logo" class="h-12 w-auto object-contain">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 font-medium text-sm tracking-wider uppercase text-moiText">
+          <a href="#home" class="nav-link relative py-2 transition-colors duration-300 hover:text-moiRose border-b-2 border-transparent hover:border-moiRose active-link" data-view="home">Home</a>
+          <a href="#shop" class="nav-link relative py-2 transition-colors duration-300 hover:text-moiRose border-b-2 border-transparent hover:border-moiRose" data-view="shop">Shop</a>
+          <a href="#resources" class="nav-link relative py-2 transition-colors duration-300 hover:text-moiRose border-b-2 border-transparent hover:border-moiRose" data-view="resources">Guides & Skin Quiz</a>
+          <a href="#about" class="nav-link relative py-2 transition-colors duration-300 hover:text-moiRose border-b-2 border-transparent hover:border-moiRose" data-view="about">About Us</a>
+          <a href="#contact" class="nav-link relative py-2 transition-colors duration-300 hover:text-moiRose border-b-2 border-transparent hover:border-moiRose" data-view="contact">Contact Us</a>
+        </nav>
+
+        <!-- User Controls / Icons -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <!-- Search Bar Icon -->
+          <button id="search-toggle-btn" class="text-moiText hover:text-moiRose transition-colors p-1" aria-label="Search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          
+          <!-- Wishlist -->
+          <a href="#shop" id="wishlist-btn" class="hidden sm:inline-block text-moiText hover:text-moiRose transition-colors p-1 relative" aria-label="Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-moiRose text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+          </a>
+
+          <!-- Shopping Cart Icon -->
+          <a href="#cart" class="text-moiText hover:text-moiRose transition-colors p-1 relative" aria-label="Shopping Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1.5 bg-moiRose text-white text-[9px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+
+          <!-- User Profile / Login -->
+          <a href="#login" id="user-profile-btn" class="flex items-center gap-2 border border-moiBronze/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-moiText hover:bg-moiRose hover:text-white hover:border-moiRose transition-all duration-300 shadow-sm" aria-label="User Account">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span id="username-display">Login</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Search overlay -->
+    <div id="search-overlay" class="absolute top-20 left-0 w-full bg-white border-b border-moiPink/20 py-4 px-6 shadow-md transition-all duration-300 max-h-0 overflow-hidden opacity-0">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <i data-lucide="search" class="text-moiText/40 w-5 h-5"></i>
+        <input type="text" id="search-input" placeholder="Search for M.O.I products (lipstick, cushion, skincare...)" class="w-full focus:outline-none text-base text-moiText font-medium bg-transparent">
+        <button id="search-close-btn" class="text-moiText/40 hover:text-moiRose p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-moiText/40 backdrop-blur-xs transition-opacity duration-300 ease-in-out opacity-0" id="mobile-drawer-overlay"></div>
+    <div class="absolute inset-y-0 left-0 max-w-full flex">
+      <div class="w-80 bg-moiBackground shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300 ease-in-out" id="mobile-drawer-content">
+        <div class="flex items-center justify-between p-6 border-b border-moiPink/20 bg-white">
+          <a href="#home" class="flex items-center gap-1">
+            <img src="assets/logo.png" alt="M.O.I Cosmetics Logo" class="h-10 w-auto object-contain">
+          </a>
+          <button id="mobile-drawer-close" class="text-moiText hover:text-moiRose p-1 focus:outline-none">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+        <div class="flex-1 overflow-y-auto py-6 px-6 space-y-6">
+          <nav class="flex flex-col gap-5 text-base font-semibold tracking-wider text-moiText uppercase">
+            <a href="#home" class="mobile-nav-link py-2 hover:text-moiRose border-b border-moiPink/10">Home</a>
+            <a href="#shop" class="mobile-nav-link py-2 hover:text-moiRose border-b border-moiPink/10">Shop</a>
+            <a href="#resources" class="mobile-nav-link py-2 hover:text-moiRose border-b border-moiPink/10">Guides & Skin Quiz</a>
+            <a href="#about" class="mobile-nav-link py-2 hover:text-moiRose border-b border-moiPink/10">About Us</a>
+            <a href="#contact" class="mobile-nav-link py-2 hover:text-moiRose border-b border-moiPink/10">Contact Us</a>
+          </nav>
+        </div>
+        <div class="p-6 bg-white border-t border-moiPink/20 space-y-4">
+          <a href="#login" class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3 px-4 rounded-lg shadow-sm transition-colors text-sm uppercase tracking-wider">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            My Account
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="flex-grow">
+
+    <!-- ================= VIEW: HOME ================= -->
+    <section id="view-home" class="view-section transition-all duration-300">
+      
+      <!-- Hero Banner Section -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-white to-[#FDECEF]/50 pt-10 pb-20 md:py-24">
+        <!-- Background shapes for premium look -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-moiPink/30 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-moiRose/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-6 space-y-6 md:space-y-8 text-center lg:text-left z-10">
+            <h1 class="font-playfair text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-moiText">
+              Discover Your<br>
+              <span class="text-moiRose">Natural Glow</span>
+            </h1>
+
+            <p class="text-moiText/70 text-sm md:text-base max-w-lg mx-auto lg:mx-0 leading-relaxed font-light">
+              Clean, sustainable Vietnamese beauty for 2026. Experience premium K-beauty innovation with locally-sourced ingredients and climate-adaptive formulas.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a href="#shop" class="inline-flex items-center justify-center gap-2 bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3.5 px-8 rounded-full shadow-premium hover:shadow-glow transform hover:-translate-y-0.5 transition-all duration-300 text-sm tracking-wide">
+                Shop Now <span class="ml-1">→</span>
+              </a>
+              <a href="#resources" class="inline-flex items-center justify-center gap-2 border border-moiRose text-moiRose hover:bg-moiRose/5 font-medium py-3.5 px-8 rounded-full transform hover:-translate-y-0.5 transition-all duration-300 text-sm tracking-wide">
+                Take Beauty Quiz
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Assets -->
+          <div class="lg:col-span-6 flex justify-center items-center">
+            <div class="relative w-full max-w-[480px] aspect-[4/3] rounded-3xl border-4 border-white shadow-premium">
+                <img src="assets/Banner.png" alt="M.O.I Cosmetics Lipsticks" class="w-full h-full object-cover rounded-[20px] transform hover:scale-105 transition-transform duration-700">
+              
+              <!-- Floating Badge: 100% Natural Ingredients -->
+              <div class="absolute -bottom-6 left-4 md:-left-6 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-premium border border-moiPink/10 flex items-center gap-3 transform hover:scale-105 transition-transform duration-300 cursor-pointer z-20">
+                <div class="w-10 h-10 rounded-full bg-moiRose/10 flex items-center justify-center text-moiRose">
+                  <i data-lucide="award" class="w-5.5 h-5.5"></i>
+                </div>
+                <div class="text-left">
+                  <span class="font-playfair text-lg font-bold text-moiText block leading-tight">100%</span>
+                  <span class="text-[10px] md:text-xs text-moiText/60 font-semibold tracking-wide block leading-none mt-0.5">Natural Ingredients</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Stats Info Bar -->
+      <div class="bg-white border-y border-moiPink/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="space-y-1">
+            <p class="font-playfair text-3xl md:text-4xl font-bold text-moiRose">150K+</p>
+            <p class="font-montserrat text-xs md:text-sm text-moiText/60 font-medium">Happy Customers</p>
+          </div>
+          <div class="space-y-1 border-l border-moiPink/10 md:border-l-0">
+            <p class="font-playfair text-3xl md:text-4xl font-bold text-moiRose">4.9★</p>
+            <p class="font-montserrat text-xs md:text-sm text-moiText/60 font-medium">Average Rating</p>
+          </div>
+          <div class="space-y-1 border-t border-moiPink/10 pt-4 md:border-t-0 md:pt-0">
+            <p class="font-playfair text-3xl md:text-4xl font-bold text-moiRose">100%</p>
+            <p class="font-montserrat text-xs md:text-sm text-moiText/60 font-medium">Clean & Sustainable</p>
+          </div>
+          <div class="space-y-1 border-t border-moiPink/10 pt-4 md:border-t-0 md:pt-0 border-l border-moiPink/10 md:border-l-0">
+            <p class="font-playfair text-3xl md:text-4xl font-bold text-moiRose">Same Day</p>
+            <p class="font-montserrat text-xs md:text-sm text-moiText/60 font-medium">HCMC Delivery</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-12">
+          <span class="text-xs font-bold tracking-widest text-moiRose uppercase">Product Catalog</span>
+          <h2 class="text-3xl md:text-5xl font-semibold text-moiText">Explore Categories</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Category Card 1 -->
+          <a href="#shop" onclick="setShopCategoryFilter('lip')" class="group relative h-96 rounded-2xl overflow-hidden shadow-premium transform hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img src="assets/explore1.png" alt="Lips" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute bottom-6 left-6 z-20 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs text-moiPink font-semibold uppercase tracking-wider">
+                💄 Lips
+              </div>
+              <h3 class="text-xl font-semibold text-white">Lipsticks & Liners</h3>
+              <p class="text-xs text-white/70">12 Products</p>
+            </div>
+          </a>
+
+          <!-- Category Card 2 -->
+          <a href="#shop" onclick="setShopCategoryFilter('eye')" class="group relative h-96 rounded-2xl overflow-hidden shadow-premium transform hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img src="assets/explore2.png" alt="Eyes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute bottom-6 left-6 z-20 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs text-moiPink font-semibold uppercase tracking-wider">
+                ✨ Eyes
+              </div>
+              <h3 class="text-xl font-semibold text-white">Mascara & Eyeshadows</h3>
+              <p class="text-xs text-white/70">10 Products</p>
+            </div>
+          </a>
+
+          <!-- Category Card 3 -->
+          <a href="#shop" onclick="setShopCategoryFilter('face')" class="group relative h-96 rounded-2xl overflow-hidden shadow-premium transform hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img src="assets/explore3.png" alt="Da Mặt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute bottom-6 left-6 z-20 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs text-moiPink font-semibold uppercase tracking-wider">
+                🌸 Face
+              </div>
+              <h3 class="text-xl font-semibold text-white">Foundations & Cushions</h3>
+              <p class="text-xs text-white/70">15 Products</p>
+            </div>
+          </a>
+
+          <!-- Category Card 4 -->
+          <a href="#shop" onclick="setShopCategoryFilter('skin')" class="group relative h-96 rounded-2xl overflow-hidden shadow-premium transform hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img src="assets/explore4.png" alt="Skincare" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute bottom-6 left-6 z-20 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs text-moiPink font-semibold uppercase tracking-wider">
+                🧴 Perfume
+              </div>
+              <h3 class="text-xl font-semibold text-white">Premium Perfume</h3>
+              <p class="text-xs text-white/70">1 Products</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Products Section -->
+      <div class="bg-white py-16 md:py-24 border-y border-moiPink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div class="space-y-3">
+              <span class="text-xs font-bold tracking-widest text-moiRose uppercase block">Collection</span>
+              <h2 class="text-3xl md:text-5xl font-semibold text-moiText">Featured Products</h2>
+            </div>
+            <a href="#shop" class="inline-flex items-center gap-1.5 text-sm font-semibold text-moiRose hover:text-moiRose/80 transition-colors uppercase tracking-wider">
+              View All 
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Product Tabs -->
+          <div class="flex gap-2 overflow-x-auto pb-4 mb-8 custom-scrollbar border-b border-moiPink/20 whitespace-nowrap">
+            <button onclick="filterFeaturedProducts('all', this)" class="featured-tab px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 bg-moiRose text-white shadow-sm">All</button>
+            <button onclick="filterFeaturedProducts('lip', this)" class="featured-tab px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 hover:bg-moiPink/40 text-moiText">Lips</button>
+            <button onclick="filterFeaturedProducts('eye', this)" class="featured-tab px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 hover:bg-moiPink/40 text-moiText">Eyes</button>
+            <button onclick="filterFeaturedProducts('face', this)" class="featured-tab px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 hover:bg-moiPink/40 text-moiText">Face</button>
+            <button onclick="filterFeaturedProducts('skin', this)" class="featured-tab px-6 py-2.5 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 hover:bg-moiPink/40 text-moiText">Skincare</button>
+          </div>
+
+          <!-- Products Grid -->
+          <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8"></div>
+            <!-- Injected by JavaScript dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Story / About Section -->
+      <div class="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          
+          <!-- Left Overlapping Images -->
+          <div class="lg:col-span-6 relative flex justify-center">
+            <div class="relative w-full max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden shadow-premium">
+              <img src="assets/makeover.png" alt="M.O.I Story" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Small floating text tag -->
+            <div class="absolute bottom-10 -left-6 bg-white p-5 rounded-2xl shadow-2xl max-w-[200px] border border-moiPink/20 text-center transform rotate-3">
+              <p class="font-playfair text-2xl font-bold text-moiRose">2019</p>
+              <p class="text-[10px] text-moiText/50 tracking-wider uppercase font-semibold mt-1">Year Founded</p>
+              <p class="text-[11px] font-bold text-moiText mt-0.5">In Ho Chi Minh City</p>
+            </div>
+          </div>
+
+          <!-- Right Content Info -->
+          <div class="lg:col-span-6 space-y-6 md:space-y-8">
+            <span class="text-xs font-bold tracking-widest text-moiRose uppercase">Brand Story</span>
+            <h2 class="text-3xl md:text-5xl font-semibold text-moiText leading-tight">M.O.I — Make Over Image</h2>
+            
+            <p class="text-moiText/70 text-sm md:text-base leading-relaxed font-light">
+              Founded in 2019, M.O.I Cosmetics was born with the mission to provide Vietnamese women with high-quality cosmetic products at a reasonable price — with no compromise between quality and affordability.
+            </p>
+            <p class="text-moiText/70 text-sm md:text-base leading-relaxed font-light">
+              Inspired by Korean aesthetics, M.O.I combines advanced cosmetic technology with a deep understanding of Vietnamese skin needs, crafting lines that are both beautiful and safe to use.
+            </p>
+
+            <!-- Stats Mini-Grid -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white/80 border border-moiPink/25 p-4 rounded-xl shadow-sm text-center">
+                <p class="font-playfair text-2xl font-bold text-moiBronze">120+</p>
+                <p class="text-[9px] uppercase tracking-wider text-moiText/50 mt-1">Products</p>
+              </div>
+              <div class="bg-white/80 border border-moiPink/25 p-4 rounded-xl shadow-sm text-center">
+                <p class="font-playfair text-2xl font-bold text-moiBronze">50K+</p>
+                <p class="text-[9px] uppercase tracking-wider text-moiText/50 mt-1">Customers</p>
+              </div>
+              <div class="bg-white/80 border border-moiPink/25 p-4 rounded-xl shadow-sm text-center">
+                <p class="font-playfair text-2xl font-bold text-moiBronze">4.9/5</p>
+                <p class="text-[9px] uppercase tracking-wider text-moiText/50 mt-1">Avg Rating</p>
+              </div>
+              <div class="bg-white/80 border border-moiPink/25 p-4 rounded-xl shadow-sm text-center">
+                <p class="font-playfair text-2xl font-bold text-moiBronze">5★</p>
+                <p class="text-[9px] uppercase tracking-wider text-moiText/50 mt-1">Vietnamese Brand</p>
+              </div>
+            </div>
+
+            <div>
+              <a href="#about" class="inline-flex items-center justify-center gap-2 bg-moiBronze hover:bg-moiBronze/90 text-white font-medium py-3.5 px-7 rounded-full shadow-md transition-all duration-300 text-xs uppercase tracking-wider">
+                Discover More 
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials / Customer Review Section -->
+      <div class="bg-moiPink/20 py-20 border-y border-moiPink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-bold tracking-widest text-moiRose uppercase block">Reviews</span>
+            <h2 class="text-3xl md:text-5xl font-semibold text-moiText">What Customers Say</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-moiRose text-white p-8 rounded-2xl shadow-premium flex flex-col justify-between transform hover:-translate-y-1.5 transition-all duration-300">
+              <div class="space-y-4">
+                <div class="flex gap-0.5 text-white">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <p class="text-sm italic leading-relaxed font-light">
+                  "M.O.I's velvet lipstick is gorgeous! The color payoff is perfect without needing any filter. It lasts all day without drying out my lips. This is my 4th purchase!"
+                </p>
+              </div>
+              <div class="flex items-center gap-3.5 pt-6 border-t border-white/20 mt-6">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">
+                  NL
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold">Nguyen Thi Lan</h4>
+                  <p class="text-[10px] text-white/70">Ho Chi Minh City - Velvet Matte Lipstick</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white text-moiText p-8 rounded-2xl shadow-premium flex flex-col justify-between border border-moiPink/20 transform hover:-translate-y-1.5 transition-all duration-300">
+              <div class="space-y-4">
+                <div class="flex gap-0.5 text-moiRose">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <p class="text-sm text-moiText/70 italic leading-relaxed font-light">
+                  "Perfect cushion foundation for oily skin like mine. Great oil control, high coverage yet feels lightweight and natural. Definitely buying again!"
+                </p>
+              </div>
+              <div class="flex items-center gap-3.5 pt-6 border-t border-moiPink/10 mt-6">
+                <div class="w-10 h-10 rounded-full bg-moiPink/50 flex items-center justify-center font-bold text-xs text-moiBronze">
+                  TC
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold">Tran Minh Chau</h4>
+                  <p class="text-[10px] text-moiText/50">Hanoi - Perfect Cover Cushion</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white text-moiText p-8 rounded-2xl shadow-premium flex flex-col justify-between border border-moiPink/20 transform hover:-translate-y-1.5 transition-all duration-300">
+              <div class="space-y-4">
+                <div class="flex gap-0.5 text-moiRose">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <p class="text-sm text-moiText/70 italic leading-relaxed font-light">
+                  "The eyeshadow palette has beautiful shades, blends smoothly, and is highly pigmented. Very reasonable price for such high quality."
+                </p>
+              </div>
+              <div class="flex items-center gap-3.5 pt-6 border-t border-moiPink/10 mt-6">
+                <div class="w-10 h-10 rounded-full bg-moiPink/50 flex items-center justify-center font-bold text-xs text-moiBronze">
+                  LH
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold">Le Thu Huong</h4>
+                  <p class="text-[10px] text-moiText/50">Danang - 9-Cell Eyeshadow Palette</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Teaser Section -->
+      <div class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="space-y-3">
+            <span class="text-xs font-bold tracking-widest text-moiRose uppercase block font-semibold">Beauty Blog</span>
+            <h2 class="text-3xl md:text-5xl font-semibold text-moiText">Beauty Tips</h2>
+          </div>
+          <a href="#resources" class="inline-flex items-center gap-1.5 text-sm font-semibold text-moiRose hover:text-moiRose/80 transition-colors uppercase tracking-wider">
+            View All 
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="home-blog-container">
+          <!-- Injected by JavaScript dynamically -->
+        </div>
+      </div>
+
+      <!-- Newsletter Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-[#262626] rounded-3xl overflow-hidden shadow-2xl relative p-8 md:p-16 text-center text-white space-y-6">
+          <div class="absolute inset-0 bg-radial-gradient from-moiBronze/25 to-transparent pointer-events-none"></div>
+          
+          <div class="space-y-3 z-10 relative">
+            <span class="text-xs font-semibold tracking-widest text-moiPink uppercase block">+ SUBSCRIBE US</span>
+            <h2 class="text-3xl md:text-5xl font-bold leading-tight font-playfair">Get Exclusive Offers</h2>
+            <p class="text-white/70 max-w-lg mx-auto text-xs md:text-sm font-light">
+              Subscribe to receive <strong class="text-moiPink">10% off</strong> your first order, along with updates on new products and exclusive beauty guides.
+            </p>
+          </div>
+
+          <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 z-10 relative">
+            <input type="email" placeholder="Enter your email address..." class="w-full bg-white/10 text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-moiPink border border-white/20 rounded-xl px-5 py-3.5 text-sm" required>
+            <button type="submit" class="bg-gradient-to-r from-moiRose to-moiBronze hover:brightness-105 active:scale-95 text-white font-medium py-3.5 px-7 rounded-xl transition-all duration-300 text-sm whitespace-nowrap shadow-md uppercase tracking-wider">
+              Subscribe
+            </button>
+          </form>
+          <p class="text-[10px] text-white/40">No spam · Unsubscribe anytime</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= VIEW: SHOP ================= -->
+    <section id="view-shop" class="view-section transition-all duration-300 hidden">
+      <!-- Shop Header -->
+      <div class="bg-moiPink/20 border-b border-moiPink/10 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <h1 class="text-3xl md:text-5xl font-bold text-moiText">M.O.I Shop</h1>
+          <p class="text-sm text-moiText/60 max-w-md mx-auto">Premium Korean-inspired cosmetics designed to elevate your natural beauty</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          
+          <!-- Filters Sidebar -->
+          <div class="lg:col-span-1 space-y-8 bg-white p-6 rounded-2xl border border-moiPink/20 shadow-premium h-fit">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-moiPink/20">
+              <h3 class="font-bold text-moiText text-base uppercase tracking-wider">Filters</h3>
+              <button onclick="clearShopFilters()" class="text-xs text-moiRose hover:underline">Clear all</button>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="space-y-3">
+              <h4 class="font-semibold text-sm text-moiText uppercase tracking-wider">Categories</h4>
+              <div class="flex flex-col gap-2.5">
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer select-none">
+                  <input type="radio" name="shop-category" value="all" checked onchange="handleShopFilterChange()" class="w-4 h-4 text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>All Products</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer select-none">
+                  <input type="radio" name="shop-category" value="lip" onchange="handleShopFilterChange()" class="w-4 h-4 text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Lipsticks (Lips)</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer select-none">
+                  <input type="radio" name="shop-category" value="eye" onchange="handleShopFilterChange()" class="w-4 h-4 text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Eye Makeup (Eyes)</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer select-none">
+                  <input type="radio" name="shop-category" value="face" onchange="handleShopFilterChange()" class="w-4 h-4 text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Foundations & Cushions (Face)</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm cursor-pointer select-none">
+                  <input type="radio" name="shop-category" value="skin" onchange="handleShopFilterChange()" class="w-4 h-4 text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Skincare (Dưỡng Da)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Sort Filter -->
+            <div class="space-y-3">
+              <h4 class="font-semibold text-sm text-moiText uppercase tracking-wider">Sort By</h4>
+              <select id="shop-sort" onchange="handleShopFilterChange()" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose text-sm rounded-lg px-3 py-2.5 text-moiText">
+                <option value="default">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="space-y-3">
+              <h4 class="font-semibold text-sm text-moiText uppercase tracking-wider">Maximum Price</h4>
+              <div class="space-y-2">
+                <input type="range" id="shop-price-max" min="150000" max="400000" step="10000" value="400000" oninput="updatePriceValue(this.value)" onchange="handleShopFilterChange()" class="w-full accent-moiRose">
+                <div class="flex justify-between text-xs text-moiText/60 font-semibold">
+                  <span>150,000đ</span>
+                  <span id="price-value" class="text-moiRose font-bold">400,000đ</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Product Catalog Content -->
+          <div class="lg:col-span-3 space-y-6">
+            
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-moiPink/10">
+              <p class="text-xs text-moiText/60 font-semibold uppercase tracking-wider">
+                Showing <span id="shop-product-count" class="text-moiText font-bold">8</span> products
+              </p>
+              
+              <!-- Instant Search Bar -->
+              <div class="relative w-full sm:max-w-xs flex items-center bg-moiBackground rounded-lg border border-moiPink/20 px-3 py-2">
+                <i data-lucide="search" class="w-4.5 h-4.5 text-moiText/40 mr-2"></i>
+                <input type="text" id="shop-search" placeholder="Quick search..." oninput="handleShopFilterChange()" class="w-full bg-transparent focus:outline-none text-xs text-moiText">
+              </div>
+            </div>
+
+            <!-- Shop Grid -->
+           <div id="shop-products-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+              <!-- Injected by JavaScript dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="shop-empty-state" class="hidden text-center py-20 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-moiPink/50 flex items-center justify-center text-moiRose mx-auto">
+                <i data-lucide="package-open" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-moiText">No products found</h3>
+              <p class="text-xs text-moiText/60 max-w-xs mx-auto">Please adjust your filters or search query to find other products.</p>
+              <button onclick="clearShopFilters()" class="bg-moiRose hover:bg-moiRose/90 text-white text-xs font-semibold px-6 py-2.5 rounded-full uppercase tracking-wider">Clear filters</button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: PRODUCT DETAIL ================= -->
+    <section id="view-product-detail" class="view-section transition-all duration-300 hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex gap-2 text-xs font-medium text-moiText/50 tracking-wider uppercase mb-8 items-center">
+          <a href="#home" class="hover:text-moiRose">Home</a>
+          <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          <a href="#shop" class="hover:text-moiRose">Shop</a>
+          <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          <span id="detail-breadcrumb-category" class="hover:text-moiRose">Lips</span>
+          <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          <span id="detail-breadcrumb-name" class="text-moiText font-semibold">Velvet Matte Lipstick</span>
+        </nav>
+
+        <!-- Product Grid Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Image Section -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="relative aspect-square w-full rounded-2xl bg-white border border-moiPink/20 overflow-hidden shadow-premium">
+              <img id="detail-main-img" src="assets/sonli.png" alt="Product Image" class="w-full h-full object-cover">
+              <div id="detail-badge" class="absolute top-4 left-4 bg-moiRose text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider hidden">Best Seller</div>
+            </div>
+
+            <!-- Thumbnail Carousel Selector -->
+            <div id="detail-thumbnails" class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
+              <!-- Injected by JavaScript dynamically -->
+            </div>
+          </div>
+
+          <!-- Product Buy / Options Section -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-1">
+              <span id="detail-code" class="text-xs font-bold tracking-widest text-moiBronze uppercase">#01 CORAL ROSE</span>
+              <h1 id="detail-name" class="text-3xl md:text-4xl font-semibold text-moiText">Velvet Matte Lipstick</h1>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="flex gap-0.5 text-amber-400" id="detail-stars">
+                <!-- Stars dynamically injected -->
+              </div>
+              <span class="text-xs text-moiText/60 font-semibold">
+                (<span id="detail-review-count">1247</span> Customer reviews)
+              </span>
+            </div>
+
+            <div class="flex items-baseline gap-4 py-4 border-y border-moiPink/20">
+              <span id="detail-price" class="text-2xl md:text-3xl font-bold text-moiRose">199,000đ</span>
+              <span id="detail-original-price" class="text-base text-moiText/40 line-through font-medium">249,000đ</span>
+              <span id="detail-discount-tag" class="bg-moiRose/10 text-moiRose text-xs font-bold px-2 py-0.5 rounded-md">-20%</span>
+            </div>
+
+            <!-- Color Swatches Selectors -->
+            <div id="detail-color-section" class="space-y-3">
+              <div class="flex justify-between items-center text-sm font-semibold">
+                <span class="text-moiText/60">Color Shade:</span>
+                <span id="detail-selected-color-name" class="text-moiText font-bold">Not selected</span>
+              </div>
+              <div class="flex gap-3" id="detail-color-swatches">
+                <!-- Swatches injected by JS -->
+              </div>
+            </div>
+
+            <!-- Quantity Selector and Buy actions -->
+            <div class="space-y-4 pt-4">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                
+                <!-- Quantity controls -->
+                <div class="flex items-center justify-between border border-moiPink/30 rounded-xl bg-white w-full sm:w-32 h-14">
+                  <button onclick="changeDetailQty(-1)" class="w-10 h-full flex items-center justify-center text-moiText/60 hover:text-moiRose font-bold text-lg focus:outline-none">-</button>
+                  <input type="number" id="detail-qty" value="1" min="1" max="10" readonly class="w-10 text-center bg-transparent text-sm font-bold text-moiText focus:outline-none">
+                  <button onclick="changeDetailQty(1)" class="w-10 h-full flex items-center justify-center text-moiText/60 hover:text-moiRose font-bold text-lg focus:outline-none">+</button>
+                </div>
+
+                <!-- Add to cart -->
+                <button onclick="addDetailToCart()" class="flex-1 bg-white hover:bg-moiPink/20 border border-moiRose text-moiRose font-medium h-14 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all duration-300 text-sm uppercase tracking-wider">
+                  <i data-lucide="shopping-bag" class="w-4.5 h-4.5"></i>
+                  Add to Cart
+                </button>
+              </div>
+
+              <!-- Buy Now -->
+              <button onclick="buyDetailNow()" class="w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium h-14 rounded-xl flex items-center justify-center gap-2 shadow-premium hover:shadow-glow transform hover:-translate-y-0.5 transition-all duration-300 text-sm uppercase tracking-wider">
+                <i data-lucide="credit-card" class="w-4.5 h-4.5"></i>
+                Buy Now
+              </button>
+            </div>
+
+            <!-- Brand Accordions Details -->
+            <div class="space-y-2 pt-6 border-t border-moiPink/20">
+              <!-- Description -->
+              <div class="border border-moiPink/10 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleAccordion('acc-desc')" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-bold text-moiText">
+                  <span>Product Description</span>
+                  <i data-lucide="chevron-down" id="acc-desc-icon" class="w-4 h-4 text-moiText/40 transform transition-transform duration-300"></i>
+                </button>
+                <div id="acc-desc" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                  <p id="detail-description" class="px-5 pb-5 text-xs text-moiText/70 leading-relaxed font-light">
+                    Description updating...
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ingredients -->
+              <div class="border border-moiPink/10 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleAccordion('acc-ingred')" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-bold text-moiText">
+                  <span>Safe Ingredients</span>
+                  <i data-lucide="chevron-down" id="acc-ingred-icon" class="w-4 h-4 text-moiText/40 transform transition-transform duration-300"></i>
+                </button>
+                <div id="acc-ingred" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                  <p id="detail-ingredients" class="px-5 pb-5 text-xs text-moiText/70 leading-relaxed font-light">
+                    Ingredients updating...
+                  </p>
+                </div>
+              </div>
+
+              <!-- Usage -->
+              <div class="border border-moiPink/10 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleAccordion('acc-usage')" class="w-full flex items-center justify-between px-5 py-4 text-left text-sm font-bold text-moiText">
+                  <span>How to Use</span>
+                  <i data-lucide="chevron-down" id="acc-usage-icon" class="w-4 h-4 text-moiText/40 transform transition-transform duration-300"></i>
+                </button>
+                <div id="acc-usage" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                  <p id="detail-usage" class="px-5 pb-5 text-xs text-moiText/70 leading-relaxed font-light">
+                    Usage instructions updating...
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="py-16 mt-12 border-t border-moiPink/25">
+          <h2 class="text-2xl md:text-3xl font-semibold text-moiText mb-8">Related Products</h2>
+          <div id="detail-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW: RESOURCES ================= -->
+    <section id="view-resources" class="view-section transition-all duration-300 hidden">
+      <!-- Resources Header Banner -->
+      <div class="bg-moiPink/20 border-b border-moiPink/10 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <h1 class="text-3xl md:text-5xl font-bold text-moiText">Beauty Guide</h1>
+          <p class="text-sm text-moiText/60 max-w-md mx-auto">Your destination for skincare knowledge, makeup trends, and finding your perfect routine.</p>
+        </div>
+      </div>
+
+      <!-- Quick Section Anchor Links -->
+      <div class="bg-white border-b border-moiPink/15 py-4">
+        <div class="max-w-7xl mx-auto px-4 flex justify-center gap-6 md:gap-8 font-semibold text-xs tracking-wider uppercase text-moiText">
+          <a href="#resources" onclick="scrollToElement('section-skin-quiz')" class="hover:text-moiRose transition-colors">Skin Quiz Experience</a>
+          <span class="text-moiPink/50">|</span>
+          <a href="#resources" onclick="scrollToElement('section-blog')" class="hover:text-moiRose transition-colors">Beauty Tips</a>
+          <span class="text-moiPink/50">|</span>
+          <a href="#resources" onclick="scrollToElement('section-routines')" class="hover:text-moiRose transition-colors">Curated Routines</a>
+        </div>
+      </div>
+
+      <!-- Interactive Skin Quiz Section -->
+      <div id="section-skin-quiz" class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-3xl overflow-hidden border border-moiPink/30 shadow-premium p-8 md:p-12 relative">
+          <div class="absolute -top-12 -right-12 w-48 h-48 bg-moiPink/40 rounded-full blur-3xl -z-10"></div>
+          
+          <!-- Quiz Introduction State -->
+          <div id="quiz-intro" class="text-center space-y-6">
+            <span class="text-xs font-bold tracking-widest text-moiRose uppercase bg-moiPink/40 px-3.5 py-1.5 rounded-full">Personalized Experience</span>
+            <h2 class="text-3xl md:text-4xl font-semibold text-moiText leading-tight">M.O.I Personal Skin Quiz</h2>
+            <p class="text-moiText/70 text-sm max-w-lg mx-auto leading-relaxed font-light">
+              In just 3 quick multiple-choice questions, M.O.I's matching guide analyzes your skin profile and makeup preference to suggest your perfect routine.
+            </p>
+            <button onclick="startQuiz()" class="inline-flex items-center gap-2 bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3.5 px-8 rounded-full shadow-md transition-all duration-300 text-sm uppercase tracking-wider">
+              Start Skin Quiz 
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </button>
+          </div>
+
+          <!-- Quiz Active Steps -->
+          <div id="quiz-steps" class="hidden space-y-8">
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-semibold text-moiText/60">
+                <span id="quiz-step-indicator">QUESTION 1/3</span>
+                <span id="quiz-progress-percent">33%</span>
+              </div>
+              <div class="w-full bg-moiBackground h-2.5 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-moiRose h-full transition-all duration-300" style="width: 33%"></div>
+              </div>
+            </div>
+
+            <!-- Quiz Question Card Container -->
+            <div class="space-y-6">
+              <h3 id="quiz-question-title" class="text-xl md:text-2xl font-semibold text-moiText">Question Title?</h3>
+              <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Option buttons dynamically generated -->
+              </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="flex justify-between pt-4 border-t border-moiPink/10">
+              <button onclick="prevQuizStep()" id="quiz-prev-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-moiText/50 hover:text-moiRose transition-colors uppercase tracking-wider">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Back
+              </button>
+              <button onclick="nextQuizStep()" id="quiz-next-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-moiRose hover:text-moiRose/80 transition-colors uppercase tracking-wider disabled:opacity-40" disabled>
+                Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Results Recommendation Card -->
+          <div id="quiz-result" class="hidden text-center space-y-8">
+            <span class="text-xs font-bold tracking-widest text-emerald-600 bg-emerald-100 px-3.5 py-1.5 rounded-full uppercase">Analysis Successful</span>
+            
+            <div class="space-y-3">
+              <h2 class="text-3xl font-semibold text-moiText">Recommended Routine For You</h2>
+              <p id="quiz-analysis-text" class="text-sm text-moiText/70 max-w-md mx-auto font-light">
+                Based on your answers, your skin will benefit most from sebum-control coverage and a velvet matte finish.
+              </p>
+            </div>
+
+            <!-- Recommended Product Details -->
+            <div class="bg-moiBackground border border-moiPink/30 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6 text-left max-w-xl mx-auto shadow-sm">
+              <img id="quiz-rec-img" src="assets/son1.png" alt="Recommended Product" class="w-24 h-24 md:w-32 md:h-32 object-cover rounded-xl border border-white bg-white shadow-md">
+              <div class="space-y-3 flex-1">
+                <div>
+                  <span id="quiz-rec-code" class="text-[10px] font-bold text-moiBronze uppercase tracking-wider">#01 CORAL ROSE</span>
+                  <h3 id="quiz-rec-name" class="text-lg font-bold text-moiText leading-tight">Velvet Matte Lipstick</h3>
+                </div>
+                <p id="quiz-rec-desc" class="text-xs text-moiText/60 leading-relaxed font-light">Product brief description...</p>
+                <div class="flex items-center justify-between">
+                  <span id="quiz-rec-price" class="text-base font-bold text-moiRose">199,000đ</span>
+                  <a id="quiz-rec-link" href="#product-detail" class="text-xs font-semibold text-moiBronze hover:underline flex items-center gap-1">
+                    View Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="startQuiz()" class="inline-flex items-center gap-2 border border-moiRose text-moiRose hover:bg-moiRose hover:text-white font-medium py-3 px-6 rounded-full transition-all duration-300 text-xs uppercase tracking-wider">
+              <i data-lucide="refresh-cw" class="w-4.5 h-4.5"></i> Retake Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Posts Grid List Section -->
+      <div id="section-blog" class="bg-white py-16 md:py-24 border-y border-moiPink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center space-y-3 mb-16">
+            <span class="text-xs font-bold tracking-widest text-moiRose uppercase block">Beauty News</span>
+            <h2 class="text-3xl md:text-5xl font-semibold text-moiText">M.O.I Beauty Guide</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="resources-blog-container">
+            <!-- Injected by JavaScript dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Beauty Routines Section -->
+      <div id="section-routines" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-16">
+          <span class="text-xs font-bold tracking-widest text-moiRose uppercase block">Curated Routines</span>
+          <h2 class="text-3xl md:text-5xl font-semibold text-moiText">Skincare & Makeup Routine</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Morning Routine -->
+          <div class="bg-white rounded-3xl border border-moiPink/25 p-8 shadow-premium space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 shadow-inner">
+                <i data-lucide="sun" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-moiText">Morning Makeup Routine</h3>
+                <p class="text-[10px] text-moiText/50 tracking-wider uppercase font-semibold">For a natural glowing face</p>
+              </div>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Cleanse & Hydrate</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Cleanse your skin and apply a light serum layer to lock hydration for flawless makeup application.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Apply Compact Cushion Foundation</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Dab M.O.I compact cushion lightly to tone up, protect with SPF30, and control excess oil.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Eyeliner & Mascara</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Outline precise wings using waterproof eyeliner and build volume with curl mascara.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Velvet Lipstick Finish</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Complete your style by wearing classic red or warm coral shades for a striking, elegant look.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Night Routine -->
+          <div class="bg-white rounded-3xl border border-moiPink/25 p-8 shadow-premium space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-500 shadow-inner">
+                <i data-lucide="moon" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-moiText">Night Skincare Routine</h3>
+                <p class="text-[10px] text-moiText/50 tracking-wider uppercase font-semibold">Recover, rebuild, and recharge</p>
+              </div>
+            </div>
+
+            <ol class="space-y-4">
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Double Cleansing</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Remove stubborn matte lipstick and foundation with M.O.I cleansing oil, then wash with a gentle foam.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">pH Balancer</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Apply a soft toner swipe with a cotton pad to balance skin pH and calm the skin barrier.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">HA & Peptide Serum</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Pat HA & Peptide booster serum into skin to support overnight cellular renewal and collagen creation.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="w-6 h-6 rounded-full bg-moiPink/50 text-moiBronze font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-moiText">Lock-in Moisturizer</h4>
+                  <p class="text-xs text-moiText/60 mt-1 font-light">Lock in all the active ingredients with a thin, premium moisturizing cream before bed.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= VIEW: ABOUT ================= -->
+    <section id="view-about" class="view-section transition-all duration-300 hidden">
+      
+      <!-- Premium Hero Header Banner -->
+      <div class="relative bg-gradient-to-br from-moiText via-moiBronze/95 to-moiText py-24 md:py-32 text-center text-white border-b border-moiPink/25">
+        <div class="absolute inset-0 bg-radial-gradient from-moiRose/15 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
+          <h1 class="text-4xl md:text-6xl font-bold tracking-wider font-playfair text-white uppercase">About M.O.I</h1>
+          <div class="w-16 h-0.5 bg-moiPink mx-auto my-2"></div>
+          <p class="text-white/80 max-w-2xl mx-auto text-xs sm:text-sm tracking-widest leading-relaxed font-light">
+            Whether your beauty journey — or your journey toward becoming the best version of yourself — is long or short, M.O.I is always here to support you with premium-quality cosmetics.
+          </p>
+        </div>
+      </div>
+
+      <!-- About Us Content Sections (Rebuilt to match iHeal layout exactly) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
+        
+        <!-- Section 1: Who Are We? -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Text column left (Col-span-7) -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-[10px] font-bold tracking-widest text-moiBronze uppercase block">Who Are We?</span>
+            <h2 class="text-3xl md:text-4xl font-playfair font-normal italic text-moiText leading-tight">True Beauty Path</h2>
+            
+            <div class="space-y-4 text-xs sm:text-sm text-moiText/70 leading-relaxed font-light">
+              <p>
+                M.O.I was born from a deeply personal journey. Like many women searching for confidence, our story began with a desire to find authentic, clean, and empowering makeup solutions for Vietnamese skin.
+              </p>
+              <p>
+                We explored many different approaches to beauty, but none truly made a difference — until we discovered how cosmetics could help target confidence, protect the skin barrier, and reveal natural elegance.
+              </p>
+              <p>
+                That understanding changed our lives. By making premium cosmetic choices and supporting your skin with carefully selected, high-quality ingredients, we began to experience transformations that once felt impossible. For that, we are deeply grateful.
+              </p>
+            </div>
+            
+            <!-- Small Navigation outline buttons -->
+            <div class="flex gap-2 pt-2">
+              <button class="w-10 h-10 rounded-full border border-moiBronze/30 hover:bg-moiBronze hover:text-white transition-colors duration-300 flex items-center justify-center text-moiBronze select-none focus:outline-none">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button class="w-10 h-10 rounded-full border border-moiBronze/30 hover:bg-moiBronze hover:text-white transition-colors duration-300 flex items-center justify-center text-moiBronze select-none focus:outline-none">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Image column right with overlapping stats card (Col-span-5) -->
+          <div class="lg:col-span-5 relative flex justify-center items-center">
+            <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-premium border border-moiPink/25 bg-white">
+              <img src="assets/about1.png" alt="M.O.I Skincare Model" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Overlapping yellow/bronze card matching iHeal stats style -->
+            <div class="absolute bottom-10 -left-6 bg-[#DCA339] text-white p-6 rounded-2xl shadow-2xl max-w-[200px] border border-yellow-400/20 text-left select-none transform -rotate-2">
+              <p class="font-playfair text-3xl font-bold">120+</p>
+              <p class="text-[8px] uppercase tracking-wider text-white/80 font-bold mt-0.5">Products Created</p>
+              
+              <div class="w-full h-px bg-white/20 my-3.5"></div>
+              
+              <p class="font-playfair text-3xl font-bold">50K+</p>
+              <p class="text-[8px] uppercase tracking-wider text-white/80 font-bold mt-0.5">Customers Served</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Our Mission -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Image column left (Col-span-5) -->
+          <div class="lg:col-span-5 relative flex justify-center items-center order-2 lg:order-1">
+            <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-premium border border-moiPink/25 bg-white">
+              <img src="assets/about2.png" alt="M.O.I Compact Cushion product shot" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <!-- Text column right (Col-span-7) order-1 lg:order-2 -->
+          <div class="lg:col-span-7 space-y-5 order-1 lg:order-2">
+            <span class="text-[10px] font-bold tracking-widest text-moiBronze uppercase block">Mission</span>
+            <h2 class="text-3xl md:text-4xl font-playfair font-normal italic text-moiText leading-tight">Our Mission</h2>
+            
+            <h3 class="text-sm font-semibold text-moiText tracking-wide uppercase">To empower your body's natural beauty.</h3>
+            
+            <div class="space-y-4 text-xs sm:text-sm text-moiText/70 leading-relaxed font-light">
+              <p>
+                At M.O.I, our mission is simple: to redefine optimal cosmetic quality by providing the purest, most potent makeup items. We believe true confidence starts from within, fueled by nature and perfected by science.
+              </p>
+              <p>
+                We don't just sell cosmetics; we provide the foundation for a vibrant, glowing life. Your beauty is your greatest asset, and our mission is to help you protect it — without compromise.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Our Commitment -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Text column left (Col-span-7) -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-[10px] font-bold tracking-widest text-moiBronze uppercase block">Commitment</span>
+            <h2 class="text-3xl md:text-4xl font-playfair font-normal italic text-moiText leading-tight">Our Commitment</h2>
+            
+            <div class="space-y-4 text-xs sm:text-sm text-moiText/70 leading-relaxed font-light">
+              <p>
+                M.O.I supports your daily confidence with pure, potent, and fast-absorbing makeup — clean, natural, and easy to integrate into your routine.
+              </p>
+              <p>
+                Each nutrient-dense formula targets full-face health, from skin barrier protection to radiant glow. As modern life clears vital skin cells, our products deliver exactly what's missing to help you thrive.
+              </p>
+              <p>
+                There is another way to take care of yourself. One shop. One collection. One step at a time.
+              </p>
+            </div>
+          </div>
+
+          <!-- Image column right (Col-span-5) -->
+          <div class="lg:col-span-5 relative flex justify-center items-center">
+            <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-premium border border-moiPink/25 bg-white">
+              <img src="assets/about3.png" alt="M.O.I Commitment flatlay" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW: CONTACT ================= -->
+    <section id="view-contact" class="view-section transition-all duration-300 hidden">
+      <!-- Contact Header -->
+      <div class="bg-moiPink/20 border-b border-moiPink/10 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <h1 class="text-3xl md:text-5xl font-bold text-moiText">Contact Us</h1>
+          <p class="text-sm text-moiText/60 max-w-md mx-auto">Please send us your inquiry or feedback and our support team will get in touch shortly</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Contact Form (Col-span-7) -->
+          <div class="lg:col-span-7 bg-white p-8 rounded-3xl border border-moiPink/25 shadow-premium space-y-6">
+            <div class="space-y-2">
+              <h3 class="text-2xl font-bold text-moiText font-playfair">Send Us a Message</h3>
+              <p class="text-xs text-moiText/50 font-light">We will reply to you within 24 business hours.</p>
+            </div>
+
+            <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Full Name <span class="text-moiRose">*</span></label>
+                  <input type="text" id="contact-name" placeholder="John Doe" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Contact Email <span class="text-moiRose">*</span></label>
+                  <input type="email" id="contact-email" placeholder="example@email.com" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-moiText/60">Phone Number</label>
+                <input type="tel" id="contact-phone" placeholder="0901234567" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText">
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-moiText/60">Message Content <span class="text-moiRose">*</span></label>
+                <textarea id="contact-message" rows="5" placeholder="Write your inquiry or question here..." class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText resize-none" required></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3.5 px-6 rounded-xl transition-all duration-300 text-sm shadow-md uppercase tracking-wider flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact details & Map Placeholder (Col-span-5) -->
+          <div class="lg:col-span-5 space-y-8">
+            <!-- Contact Box Details -->
+            <div class="bg-white p-8 rounded-3xl border border-moiPink/25 shadow-premium space-y-6">
+              <h3 class="text-xl font-bold text-moiText font-playfair">Support Information</h3>
+              
+              <div class="space-y-4">
+                <!-- Phone -->
+                <div class="flex gap-4">
+                  <div class="w-10 h-10 rounded-full bg-moiPink/40 text-moiRose flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="phone" class="w-4.5 h-4.5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-moiText uppercase tracking-wider">Support Hotline</h4>
+                    <p class="text-sm font-semibold text-moiRose mt-0.5">1800 6868 <span class="text-xs text-moiText/50 font-normal">(Free)</span></p>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex gap-4">
+                  <div class="w-10 h-10 rounded-full bg-moiPink/40 text-moiRose flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="mail" class="w-4.5 h-4.5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-moiText uppercase tracking-wider">Contact Email</h4>
+                    <p class="text-sm font-semibold text-moiText mt-0.5">hello@moicosmetics.vn</p>
+                  </div>
+                </div>
+
+                <!-- Address -->
+                <div class="flex gap-4">
+                  <div class="w-10 h-10 rounded-full bg-moiPink/40 text-moiRose flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="map-pin" class="w-4.5 h-4.5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-moiText uppercase tracking-wider">Main Office</h4>
+                    <p class="text-xs text-moiText/70 leading-relaxed mt-0.5">123 Nguyen Hue, District 1, Ho Chi Minh City</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Graphic Placeholder -->
+            <div class="rounded-3xl border border-moiPink/25 shadow-premium overflow-hidden aspect-[4/3] bg-white relative">
+              <div class="absolute inset-0 bg-moiPink/10 flex flex-col items-center justify-center text-center p-6 space-y-3">
+                <i data-lucide="map" class="w-10 h-10 text-moiBronze"></i>
+                <h4 class="text-sm font-bold text-moiText uppercase tracking-wider">Google Maps Vietnam</h4>
+                <p class="text-[11px] text-moiText/60 max-w-xs font-light">123 Nguyen Hue, Ben Nghe, District 1, Ho Chi Minh City</p>
+                <span class="text-xs font-bold text-moiRose uppercase tracking-wider bg-white shadow-sm border border-moiPink/25 px-4 py-1.5 rounded-full select-none cursor-pointer">View Large Map</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: CART & CHECKOUT ================= -->
+    <section id="view-cart" class="view-section transition-all duration-300 hidden">
+      <!-- Cart Header -->
+      <div class="bg-moiPink/20 border-b border-moiPink/10 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <h1 class="text-3xl md:text-5xl font-bold text-moiText">Your Shopping Cart</h1>
+          <p class="text-sm text-moiText/60 max-w-md mx-auto">Review your products and proceed to secure checkout</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Free Shipping Progress Tracker -->
+        <div class="bg-white p-5 rounded-2xl border border-moiPink/25 shadow-premium mb-8 max-w-4xl mx-auto space-y-2">
+          <div class="flex justify-between items-center text-xs font-bold text-moiText uppercase tracking-wider">
+            <span id="shipping-progress-text">You are eligible for Free Shipping!</span>
+            <span id="shipping-progress-percent">100%</span>
+          </div>
+          <div class="w-full bg-moiBackground h-3 rounded-full overflow-hidden">
+            <div id="shipping-progress-bar" class="bg-gradient-to-r from-moiRose to-moiBronze h-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- Main Cart Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-7xl mx-auto">
+          <!-- Line Items List -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="bg-white rounded-2xl border border-moiPink/25 shadow-premium p-6 overflow-hidden">
+              <div class="flex justify-between items-center pb-4 border-b border-moiPink/10 mb-6">
+                <h3 class="font-bold text-base text-moiText uppercase tracking-wider">Items in Cart</h3>
+                <button onclick="clearEntireCart()" class="text-xs text-moiRose hover:underline">Clear entire cart</button>
+              </div>
+
+              <!-- List container -->
+              <div id="cart-items-container" class="divide-y divide-moiPink/10">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+
+            <!-- Empty Cart Display -->
+            <div id="cart-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-moiPink/25 shadow-premium space-y-4">
+              <div class="w-16 h-16 rounded-full bg-moiPink/50 flex items-center justify-center text-moiRose mx-auto">
+                <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-moiText">Your cart is currently empty</h3>
+              <p class="text-xs text-moiText/60 max-w-xs mx-auto">Go to shop and add some products.</p>
+              <a href="#shop" class="inline-block bg-moiRose hover:bg-moiRose/90 text-white text-xs font-semibold px-6 py-3 rounded-full uppercase tracking-wider shadow-sm transition-colors mt-2">Go to Shop</a>
+            </div>
+          </div>
+
+          <!-- Summary and Promotion Codes -->
+          <div class="lg:col-span-4 space-y-6" id="cart-summary-panel">
+            <!-- Coupon Apply Box -->
+            <div class="bg-white p-6 rounded-2xl border border-moiPink/25 shadow-premium space-y-3">
+              <h4 class="font-bold text-sm text-moiText uppercase tracking-wider">Discount Code</h4>
+              <div class="flex gap-2">
+                <input type="text" id="cart-coupon-input" placeholder="e.g. MOI20" class="w-full bg-moiBackground focus:outline-none focus:ring-1 focus:ring-moiRose focus:border-moiRose border border-moiPink/30 rounded-xl px-4 py-2.5 text-xs text-moiText uppercase font-semibold">
+                <button onclick="applyCoupon()" class="bg-moiBronze hover:bg-moiBronze/90 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-all uppercase tracking-wider">Apply</button>
+              </div>
+              <div id="coupon-message" class="text-[10px] font-bold mt-1.5 hidden"></div>
+            </div>
+
+            <!-- Totals Box Summary -->
+            <div class="bg-white p-6 rounded-2xl border border-moiPink/25 shadow-premium space-y-5">
+              <h4 class="font-bold text-sm text-moiText uppercase tracking-wider pb-3 border-b border-moiPink/10">Order Summary</h4>
+              
+              <div class="space-y-3 text-xs font-semibold text-moiText/70">
+                <div class="flex justify-between">
+                  <span>Subtotal:</span>
+                  <span id="cart-subtotal" class="text-moiText font-bold">0đ</span>
+                </div>
+                <div class="flex justify-between text-emerald-600 hidden" id="cart-discount-row">
+                  <span>Discount (MOI20 -20%):</span>
+                  <span id="cart-discount" class="font-bold">-0đ</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Shipping Fee:</span>
+                  <span id="cart-shipping" class="text-moiText font-bold">0đ</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-moiPink/20 flex justify-between items-baseline font-bold">
+                <span class="text-sm text-moiText uppercase tracking-wider">Total:</span>
+                <span id="cart-total" class="text-xl text-moiRose">0đ</span>
+              </div>
+
+              <button onclick="openCheckoutModal()" class="w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 shadow-premium hover:shadow-glow transform hover:-translate-y-0.5 transition-all duration-300 text-xs uppercase tracking-wider">
+                <i data-lucide="credit-card" class="w-4.5 h-4.5"></i> Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: LOGIN ================= -->
+    <section id="view-login" class="view-section transition-all duration-300 hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl overflow-hidden border border-moiPink/25 shadow-premium grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
+          
+          <!-- Decorative Banner Left -->
+          <div class="md:col-span-5 bg-gradient-to-br from-moiPink via-moiRose to-moiBronze relative hidden md:block overflow-hidden p-8 text-white flex flex-col justify-between">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <img src="assets/product_lipstick.png" alt="Cosmetic design login" class="absolute bottom-0 right-0 w-44 object-contain opacity-70">
+            
+            <div class="z-10 relative">
+              <!-- Custom White Inline SVG logo -->
+              <img src="assets/logo.png" alt="M.O.I Cosmetics Logo" class="h-10 w-auto object-contain">
+            </div>
+
+            <div class="z-10 relative space-y-3 mb-10">
+              <h3 class="text-2xl font-bold font-playfair">Explore the Beauty Universe</h3>
+              <p class="text-xs text-white/80 font-light leading-relaxed">Sign in to your M.O.I account to save your wishlist and receive exclusive VIP offers.</p>
+            </div>
+          </div>
+
+          <!-- Inputs Section Right -->
+          <div class="md:col-span-7 p-8 md:p-12 flex flex-col justify-center space-y-6">
+            <div class="flex border-b border-moiPink/20 pb-2 gap-6 text-sm font-bold uppercase tracking-wider text-moiText">
+              <button onclick="switchLoginTab('login')" id="tab-login-btn" class="border-b-2 border-moiRose pb-1 text-moiRose">Login</button>
+              <button onclick="switchLoginTab('register')" id="tab-register-btn" class="border-b-2 border-transparent pb-1 text-moiText/40 hover:text-moiRose">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form-container" class="space-y-4">
+              <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Email Account <span class="text-moiRose">*</span></label>
+                  <input type="email" id="login-email" placeholder="example@email.com" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs font-semibold text-moiText/60">Password <span class="text-moiRose">*</span></label>
+                    <a href="#login" class="text-[10px] text-moiRose hover:underline font-semibold uppercase tracking-wider">Forgot password?</a>
+                  </div>
+                  <input type="password" id="login-pass" placeholder="••••••••" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+                <button type="submit" class="w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3.5 px-6 rounded-xl transition-all duration-300 text-sm shadow-md uppercase tracking-wider flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-4 h-4"></i> Login
+                </button>
+              </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form-container" class="space-y-4 hidden">
+              <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Full Name <span class="text-moiRose">*</span></label>
+                  <input type="text" id="reg-name" placeholder="John Doe" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Email Account <span class="text-moiRose">*</span></label>
+                  <input type="email" id="reg-email" placeholder="example@email.com" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-moiText/60">Set Password <span class="text-moiRose">*</span></label>
+                  <input type="password" id="reg-pass" placeholder="Min 6 characters" class="w-full bg-moiBackground border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-3 text-sm focus:outline-none text-moiText" required minlength="6">
+                </div>
+                <button type="submit" class="w-full bg-moiBronze hover:bg-moiBronze/90 text-white font-medium py-3.5 px-6 rounded-xl transition-all duration-300 text-sm shadow-md uppercase tracking-wider flex items-center justify-center gap-2">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i> Create Account
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-moiPink/25 font-montserrat">
+    
+    <!-- Band 1: Top Contact Bar (Bronze) -->
+    <div class="bg-moiBronze text-white py-5 text-sm select-none">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-0">
+        <div class="flex flex-col sm:flex-row items-center gap-6 lg:gap-8 w-full lg:w-auto justify-center lg:justify-start text-center sm:text-left">
+          
+          <!-- Address -->
+          <div class="flex items-center justify-center sm:justify-start gap-2">
+            <i data-lucide="map-pin" class="w-4.5 h-4.5 text-moiPink flex-shrink-0"></i>
+            <span class="font-medium text-xs sm:text-sm tracking-wide">123 Nguyen Hue, District 1, Ho Chi Minh City</span>
+          </div>
+          
+          <div class="hidden sm:block h-4 w-px bg-white/20"></div>
+
+          <!-- Phone -->
+          <div class="flex items-center justify-center sm:justify-start gap-2">
+            <i data-lucide="phone" class="w-4.5 h-4.5 text-moiPink flex-shrink-0"></i>
+            <span class="font-medium text-xs sm:text-sm tracking-wide">(+84) 1800 6868</span>
+          </div>
+
+          <div class="hidden sm:block h-4 w-px bg-white/20"></div>
+
+          <!-- Email -->
+          <div class="flex items-center justify-center sm:justify-start gap-2">
+            <i data-lucide="mail" class="w-4.5 h-4.5 text-moiPink flex-shrink-0"></i>
+            <span class="font-medium text-xs sm:text-sm tracking-wide">hello@moicosmetics.vn</span>
+          </div>
+        </div>
+
+        <!-- Socials + Cart Link -->
+        <div class="flex items-center gap-5">
+          <a href="#" class="text-white hover:text-moiPink transition-colors duration-300" aria-label="Facebook">
+            <i data-lucide="facebook" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-white hover:text-moiPink transition-colors duration-300" aria-label="Youtube">
+            <i data-lucide="youtube" class="w-5 h-5"></i>
+          </a>
+          <a href="#" class="text-white hover:text-moiPink transition-colors duration-300" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+          <a href="#cart" class="text-white hover:text-moiPink transition-colors duration-300 ml-2" aria-label="Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Band 2: Middle Links Section (Dark/Charcoal) -->
+    <div class="bg-moiText text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+        
+        <!-- Column 1: INFORMATION -->
+        <div class="lg:col-span-3 space-y-6">
+          <h4 class="font-bold text-xs uppercase tracking-widest text-white border-b border-white/10 pb-3">Information</h4>
+          <ul class="space-y-4 text-xs sm:text-sm text-white/60 font-medium">
+            <li><a href="#about" class="hover:text-moiPink transition-colors block py-0.5">About Us</a></li>
+            <li><a href="#shop" class="hover:text-moiPink transition-colors block py-0.5">Product</a></li>
+            <li><a href="#resources" class="hover:text-moiPink transition-colors block py-0.5">Resources</a></li>
+            <li><a href="#contact" class="hover:text-moiPink transition-colors block py-0.5">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: MY ACCOUNT -->
+        <div class="lg:col-span-3 space-y-6">
+          <h4 class="font-bold text-xs uppercase tracking-widest text-white border-b border-white/10 pb-3">My Account</h4>
+          <ul class="space-y-4 text-xs sm:text-sm text-white/60 font-medium">
+            <li><a href="#login" class="hover:text-moiPink transition-colors block py-0.5">My Account</a></li>
+            <li><a href="#contact" class="hover:text-moiPink transition-colors block py-0.5">Contact</a></li>
+            <li><a href="#cart" class="hover:text-moiPink transition-colors block py-0.5">Orders</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: CATEGORIES -->
+        <div class="lg:col-span-3 space-y-6">
+          <h4 class="font-bold text-xs uppercase tracking-widest text-white border-b border-white/10 pb-3">Categories</h4>
+          <ul class="space-y-4 text-xs sm:text-sm text-white/60 font-medium">
+            <li><a href="#shop" onclick="setShopCategoryFilter('lip')" class="hover:text-moiPink transition-colors block py-0.5">Lipsticks (Lips)</a></li>
+            <li><a href="#shop" onclick="setShopCategoryFilter('eye')" class="hover:text-moiPink transition-colors block py-0.5">Eye Makeup (Eyes)</a></li>
+            <li><a href="#shop" onclick="setShopCategoryFilter('face')" class="hover:text-moiPink transition-colors block py-0.5">Foundations & Cushions (Face)</a></li>
+            <li><a href="#shop" onclick="setShopCategoryFilter('skin')" class="hover:text-moiPink transition-colors block py-0.5">Skincare (Dưỡng Da)</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: SUBSCRIBE US -->
+        <div class="lg:col-span-3 space-y-6">
+          <h4 class="font-bold text-xs uppercase tracking-widest text-white border-b border-white/10 pb-3">Subscribe Us</h4>
+          <div class="space-y-4">
+            <p class="text-xs text-white/60 leading-relaxed font-light">
+              Sign up for offers and exclusive discounts.
+            </p>
+            <form id="footer-subscribe-form" class="space-y-3" onsubmit="handleFooterSubscribeSubmit(event)">
+              <input type="email" placeholder="Email address..." class="w-full bg-white text-moiText placeholder-moiText/40 border border-transparent rounded-lg px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-moiPink" required>
+              <button type="submit" class="w-full bg-moiRose hover:bg-moiRose/90 active:scale-95 text-white font-medium py-3.5 px-4 rounded-lg transition-all duration-300 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm">
+                <span>Subscribe</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Band 3: Bottom Bar (Light Cream) -->
+    <div class="bg-moiBackground py-8 border-t border-moiPink/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <!-- Logo & Copyright -->
+        <div class="text-center md:text-left space-y-3">
+          <a href="#home" class="inline-block select-none">
+            <img src="assets/logo.png" alt="M.O.I Cosmetics Logo" class="h-10 w-auto object-contain">
+          </a>
+          <p class="text-[10px] text-moiText/50 font-bold uppercase tracking-wider">
+            Copyright © 2026 M.O.I Cosmetics. All Rights Reserved. | <a href="admin/dashboard.html" class="hover:text-moiRose text-moiBronze font-bold transition-colors">Admin Panel</a>
+          </p>
+        </div>
+
+        <!-- Payments Row -->
+        <div class="flex flex-col items-center md:items-end gap-2">
+          <span class="text-moiText/40 text-[9px] uppercase font-bold tracking-wider">Secure Payments</span>
+          <div class="flex items-center gap-2 select-none">
+            <div class="bg-white border border-moiPink/30 rounded-md px-2 py-1 h-7 flex items-center justify-center" title="Visa">
+              <svg class="h-3 object-contain" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 13.5L18.5 2H21.5L19.5 13.5H16.5ZM10.5 13.5L8.25 4.5L7.25 11L6.5 13.5H2.5L5.75 2H9.25L11.5 10.5L13.75 2H17.25L14.75 13.5H10.5Z" fill="#1434CB"/>
+              </svg>
+            </div>
+            <div class="bg-white border border-moiPink/30 rounded-md px-2 py-1 h-7 flex items-center justify-center" title="Mastercard">
+              <svg class="h-3.5 object-contain" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="7.5" r="5" fill="#EB001B" fill-opacity="0.8"/>
+                <circle cx="15" cy="7.5" r="5" fill="#F79E1B" fill-opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="bg-white border border-moiPink/30 rounded-md px-2 py-1 h-7 flex items-center justify-center" title="PayPal">
+              <svg class="h-3 object-contain" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 1.5H9.5C12 1.5 13.5 2.5 14 4C14.5 5.5 14 7 12.5 8.5C11 10 9 10.5 7 10.5H5.5L4.5 14.5H1.5L4.5 1.5H4ZM6 4.5L5.25 8.5H7C8 8.5 9 8 9.5 7.5C10 7 10.25 6 10 5.25C9.75 4.5 9 4.5 8 4.5H6Z" fill="#003087"/>
+                <path d="M7 3.5H12.5C15 3.5 16.5 4.5 17 6C17.5 7.5 17 9 15.5 10.5C14 12 12 12.5 10 12.5H8.5L7.5 16.5H4.5L7.5 3.5H7ZM9 6.5L8.25 10.5H10C11 10.5 12 10 12.5 9.5C13 9 13.25 8 13 7.25C12.75 6.5 12 6.5 11 6.5H9Z" fill="#0079C1" fill-opacity="0.75" style="mix-blend-mode:multiply"/>
+              </svg>
+            </div>
+            <div class="bg-white border border-moiPink/30 rounded-md px-2.5 py-1 h-7 flex items-center justify-center" title="American Express">
+              <span class="text-[7.5px] font-black text-blue-700 tracking-tighter">AMEX</span>
+            </div>
+            <div class="bg-white border border-moiPink/30 rounded-md px-2.5 py-1 h-7 flex items-center justify-center" title="Visa Secure">
+              <span class="text-[7.5px] font-bold text-moiBronze tracking-tight">SECURE</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CHECKOUT MODAL OVERLAY ================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+      
+      <!-- Backdrop blur -->
+      <div class="fixed inset-0 bg-moiText/55 backdrop-blur-xs transition-opacity" onclick="closeCheckoutModal()"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <!-- Modal Card Box -->
+      <div class="inline-block align-middle bg-moiBackground rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-moiPink/30">
+        <!-- Modal Heading Header -->
+        <div class="bg-white px-6 py-5 border-b border-moiPink/20 flex justify-between items-center">
+          <h3 class="font-bold text-base text-moiText uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-moiRose"></i> Order Confirmation
+          </h3>
+          <button onclick="closeCheckoutModal()" class="text-moiText/40 hover:text-moiRose p-1 focus:outline-none">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Checkout Form details -->
+        <div class="px-6 py-6 space-y-4 max-h-[70vh] overflow-y-auto custom-scrollbar bg-white/50">
+          <div class="bg-moiPink/20 p-4 rounded-xl border border-moiPink/30 flex justify-between items-center text-sm font-bold">
+            <span class="text-moiText">Total Payment:</span>
+            <span id="checkout-total-val" class="text-moiRose text-base">0đ</span>
+          </div>
+
+          <form id="checkout-form" class="space-y-4" onsubmit="handleCheckoutSubmit(event)">
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-moiText/60">Recipient Name <span class="text-moiRose">*</span></label>
+              <input type="text" id="checkout-name" placeholder="John Doe" class="w-full bg-white border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-2.5 text-xs text-moiText focus:outline-none" required>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-moiText/60">Delivery Phone <span class="text-moiRose">*</span></label>
+              <input type="tel" id="checkout-phone" placeholder="0901234567" class="w-full bg-white border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-2.5 text-xs text-moiText focus:outline-none" required>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-moiText/60">Detailed Shipping Address <span class="text-moiRose">*</span></label>
+              <input type="text" id="checkout-address" placeholder="Street name, home number, ward..." class="w-full bg-white border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-2.5 text-xs text-moiText focus:outline-none" required>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-moiText/60">Province / City <span class="text-moiRose">*</span></label>
+                <input type="text" id="checkout-city" placeholder="Ho Chi Minh" class="w-full bg-white border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-2.5 text-xs text-moiText focus:outline-none" required>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-moiText/60">District <span class="text-moiRose">*</span></label>
+                <input type="text" id="checkout-district" placeholder="District 1" class="w-full bg-white border border-moiPink/30 focus:border-moiRose focus:ring-1 focus:ring-moiRose rounded-lg px-4 py-2.5 text-xs text-moiText focus:outline-none" required>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-moiText/60">Payment Method <span class="text-moiRose">*</span></label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="border border-moiPink/30 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer bg-white hover:border-moiRose select-none text-xs font-semibold">
+                  <input type="radio" name="payment-method" value="COD" checked class="text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Cash on Delivery (COD)</span>
+                </label>
+                <label class="border border-moiPink/30 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer bg-white hover:border-moiRose select-none text-xs font-semibold">
+                  <input type="radio" name="payment-method" value="bank" class="text-moiRose focus:ring-moiRose accent-moiRose">
+                  <span>Bank Transfer</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-moiPink/15 flex justify-end gap-3">
+              <button type="button" onclick="closeCheckoutModal()" class="border border-moiPink/30 hover:bg-moiBackground text-moiText text-xs font-bold px-5 py-3 rounded-xl uppercase tracking-wider">Cancel</button>
+              <button type="submit" class="bg-moiRose hover:bg-moiRose/90 text-white text-xs font-bold px-6 py-3 rounded-xl uppercase tracking-wider shadow-md">Place Order</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ORDER SUCCESS OVERLAY MODAL ================= -->
+  <div id="success-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-moiText/60 backdrop-blur-xs transition-opacity"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      
+      <div class="inline-block align-middle bg-white rounded-3xl p-8 text-center overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full border border-moiPink/20 space-y-5">
+        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-500 mx-auto shadow-inner">
+          <i data-lucide="badge-check" class="w-8 h-8"></i>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-2xl font-bold text-moiText font-playfair">Order Placed Successfully!</h3>
+          <p class="text-xs text-moiText/60 font-light">
+            Thank you for choosing M.O.I Cosmetics. Your order ID is <strong id="success-order-id" class="text-moiRose">#MOI-10294</strong>. We will wrap and ship your package shortly.
+          </p>
+        </div>
+        <button onclick="closeSuccessModal()" class="w-full bg-moiRose hover:bg-moiRose/90 text-white font-medium py-3 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider shadow-sm">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SYSTEM NOTIFICATIONS POPUP ================= -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ================= CORE JAVASCRIPT STATE ENGINE ================= -->
+  <script>
+    // ================= MOCK DATABASE =================
+       // ================= MOCK DATABASE =================
+    const defaultProducts = [
+      {
+        id: 'lip-1',
+        code: '#01 CORAL ROSE',
+        name: 'Son Kem Nhung Lỳ M.O.I de Luxe Velvet Lipstick',
+        category: 'lip',
+        categoryName: 'Lips',
+        rating: 4.8,
+        reviews: 124,
+        price: 379000,
+        originalPrice: 429000,
+        discount: '12%',
+        badge: 'BÁN CHẠY',
+        badgeClass: 'bg-red-500 text-white',
+        image: '6.png',
+        images: ['6.png', 'explore1.png'],
+        colors: [
+          { name: '01 Luxe Red', hex: '#991B1B' },
+          { name: '02 Coral Rose', hex: '#E76E79' }
+        ],
+        description: 'Son Kem Nhung Lỳ M.O.I de Luxe Velvet Lipstick với chất son mềm mịn như nhung, bền màu và dưỡng ẩm sâu cho đôi môi căng mọng.',
+        ingredients: 'Dimethicone, Silica, Polyglyceryl-2 Triisostearate, Tocopherol...',
+        usage: 'Thoa trực tiếp lên môi từ giữa ra ngoài.'
+      },
+      {
+        id: 'face-1',
+        code: 'LUXURY BASE',
+        name: 'Phấn Nước Mịn Mượt M.O.I Baby Skin Cushion',
+        category: 'face',
+        categoryName: 'Face',
+        rating: 4.7,
+        reviews: 98,
+        price: 499000,
+        originalPrice: 599000,
+        discount: '17%',
+        badge: 'LUXURY BASE',
+        badgeClass: 'bg-amber-600 text-white',
+        image: 'makeover.png',
+        images: ['makeover.png', 'about2.png'],
+        colors: [
+          { name: '21 Light Beige', hex: '#F5E6D3' },
+          { name: '23 Natural Beige', hex: '#E6D0B3' }
+        ],
+        description: 'Phấn Nước Mịn Mượt M.O.I Baby Skin Cushion tạo lớp nền mỏng nhẹ, kiềm dầu tốt và mang lại vẻ mịn màng tự nhiên.',
+        ingredients: 'Titanium Dioxide, Niacinamide, Adenosine...',
+        usage: 'Dùng bông mút dặm nhẹ phấn nước đều khắp mặt.'
+      },
+      {
+        id: 'face-2',
+        code: 'BLUSH DUO',
+        name: 'Phấn Má Hồng Ánh Kim Luminous Radiant Blush Duo',
+        category: 'face',
+        categoryName: 'Face',
+        rating: 4.9,
+        reviews: 76,
+        price: 329000,
+        originalPrice: 329000,
+        discount: '',
+        badge: 'NEW',
+        badgeClass: 'bg-green-600 text-white',
+        image: '5.png',
+        images: ['5.png'],
+        colors: [
+          { name: 'Peach Gold', hex: '#E79E8C' }
+        ],
+        description: 'Phấn Má Hồng Ánh Kim Luminous Radiant Blush Duo bắt sáng nhẹ nhàng, tôn vinh gò má ửng hồng quyến rũ.',
+        ingredients: 'Mica, Talc, Magnesium Stearate...',
+        usage: 'Dùng cọ tán nhẹ lên gò má.'
+      },
+      {
+        id: 'face-3',
+        code: 'PRIMER',
+        name: 'Kem Lót Ngọc Trai Hoàn Hảo Perfecting Primer',
+        category: 'face',
+        categoryName: 'Face',
+        rating: 4.8,
+        reviews: 145,
+        price: 389000,
+        originalPrice: 429000,
+        discount: '9%',
+        badge: 'HOT ITEM',
+        badgeClass: 'bg-orange-500 text-white',
+        image: '2.png',
+        images: ['2.png'],
+        colors: [
+          { name: 'Pearl Pink', hex: '#FADADD' }
+        ],
+        description: 'Kem Lót Ngọc Trai Perfecting Primer giúp thu nhỏ lỗ chân lông, làm đều màu da và giữ tông lớp makeup cả ngày.',
+        ingredients: 'Pearl Extract, Hyaluronic Acid...',
+        usage: 'Thoa một lượng mỏng lên da trước khi dùng cushion.'
+      },
+      {
+        id: 'skin-1',
+        code: 'GIFTSET',
+        name: 'Hộp Quà Trang Điểm Premium The Pink Radiance Bundle',
+        category: 'skin',
+        categoryName: 'Skincare',
+        rating: 5.0,
+        reviews: 210,
+        price: 1099000,
+        originalPrice: 1307000,
+        discount: '16%',
+        badge: 'GIÁ CỰC TỐT',
+        badgeClass: 'bg-red-500 text-white',
+        image: 'hopqua.png',
+        images: ['hopqua.png', 'about2.png'],
+        colors: [
+          { name: 'Radiance Bundle', hex: '#E76E79' }
+        ],
+        description: 'Bộ sưu tập trang điểm cao cấp Premium The Pink Radiance Bundle mang lại vẻ ngoài hoàn hảo và rạng rỡ.',
+        ingredients: 'Đa dạng thành phần thảo mộc thiên nhiên...',
+        usage: 'Sử dụng trọn bộ các sản phẩm theo hướng dẫn đi kèm.'
+      },
+      {
+        id: 'eye-1',
+        code: 'MASCARA',
+        name: 'Chuốt Mi Mascara The Volume Curl',
+        category: 'eye',
+        categoryName: 'Eyes',
+        rating: 4.6,
+        reviews: 64,
+        price: 249000,
+        originalPrice: 249000,
+        discount: '',
+        badge: 'NEW',
+        badgeClass: 'bg-blue-600 text-white',
+        image: 'explore2.png',
+        images: ['explore2.png'],
+        colors: [
+          { name: 'Deep Black', hex: '#000000' }
+        ],
+        description: 'Mascara The Volume Curl giúp mi dày và cong tự nhiên, chống trôi nước hoàn hảo suốt ngày dài.',
+        ingredients: 'Beeswax, Copernicia Cerifera Wax...',
+        usage: 'Chuốt mi theo đường zigzag từ gốc đến ngọn.'
+      },
+      {
+        id: 'skin-2',
+        code: 'CLEANSER',
+        name: 'Nước Tẩy Trang Sạch Sâu M.O.I Micellar Water',
+        category: 'skin',
+        categoryName: 'Skincare',
+        rating: 4.8,
+        reviews: 189,
+        price: 279000,
+        originalPrice: 279000,
+        discount: '',
+        badge: 'DEEP CLEAN',
+        badgeClass: 'bg-purple-600 text-white',
+        image: 'taytrang.png',
+        images: ['taytrang.png'],
+        colors: [
+          { name: 'Clear', hex: '#FFFFFF' }
+        ],
+        description: 'Nước Tẩy Trang Sạch Sâu M.O.I Micellar Water giúp lấy đi lớp trang điểm cứng đầu và bụi bẩn dịu nhẹ cho mọi loại da.',
+        ingredients: 'Micellar technology, Centella Extract...',
+        usage: 'Thấm vào bông tẩy trang rồi thoa đều lên da.'
+      },
+      // ================= 5 SẢN PHẨM MỚI THÊM =================
+      {
+        id: 'lip-2',
+        code: '#03 PEACH VELVET',
+        name: 'Son Kem Lì M.O.I Peach Velvet Lip Cream',
+        category: 'lip',
+        categoryName: 'Lips',
+        rating: 4.9,
+        reviews: 87,
+        price: 329000,
+        originalPrice: 379000,
+        discount: '13%',
+        badge: 'HOT',
+        badgeClass: 'bg-orange-500 text-white',
+        image: 'son1.png',
+        images: ['son1.png'],
+        colors: [{ name: 'Peach Velvet', hex: '#F4A8A8' }],
+        description: 'Son kem lì mềm mịn, màu Peach tự nhiên, giữ màu lâu.',
+        ingredients: 'Jojoba Oil, Vitamin E...',
+        usage: 'Thoa đều lên môi.'
+      },
+      {
+        id: 'eye-2',
+        code: 'EYESHADOW-02',
+        name: 'Bảng Phấn Mắt 12 Màu Earthy Nude',
+        category: 'eye',
+        categoryName: 'Eyes',
+        rating: 4.8,
+        reviews: 112,
+        price: 449000,
+        originalPrice: 499000,
+        discount: '10%',
+        badge: 'NEW',
+        badgeClass: 'bg-green-600 text-white',
+        image: 'phanmat.png',
+        images: ['phanmat.png'],
+        colors: [{ name: 'Earthy Tone', hex: '#8B5A2B' }],
+        description: 'Bảng phấn mắt tone nude ấm, dễ phối.',
+        ingredients: 'Talc, Mica...',
+        usage: 'Tán nhẹ lên mi mắt.'
+      },
+      {
+        id: 'face-4',
+        code: 'CUSHION-02',
+        name: 'Phấn Nước Glowy Skin Cushion SPF50',
+        category: 'face',
+        categoryName: 'Face',
+        rating: 4.7,
+        reviews: 203,
+        price: 539000,
+        originalPrice: 599000,
+        discount: '10%',
+        badge: 'BEST SELLER',
+        badgeClass: 'bg-red-500 text-white',
+        image: 'explore3.png',
+        images: ['explore3.png'],
+        colors: [{ name: '22 Medium Beige', hex: '#E8C9A8' }],
+        description: 'Phấn nước che phủ tốt, dưỡng da, chống nắng.',
+        ingredients: 'Niacinamide, Hyaluronic Acid...',
+        usage: 'Dặm nhẹ bằng bông cushion.'
+      },
+      {
+        id: 'skin-3',
+        code: 'SERUM-01',
+        name: 'Serum Vitamin C 15% Dưỡng Sáng Da',
+        category: 'skin',
+        categoryName: 'Skincare',
+        rating: 4.9,
+        reviews: 156,
+        price: 489000,
+        originalPrice: 549000,
+        discount: '11%',
+        badge: '',
+        badgeClass: '',
+        image: 'serum.png',
+        images: ['serum.png'],
+        colors: [{ name: 'Vitamin C', hex: '#FFCC00' }],
+        description: 'Serum Vitamin C giúp sáng da, mờ thâm nám.',
+        ingredients: 'Vitamin C, Ferulic Acid...',
+        usage: 'Thoa 3-4 giọt buổi sáng và tối.'
+      },
+      {
+        id: 'lip-3',
+        code: '#05 RED MATTE',
+        name: 'Son Thỏi Lì Signature Red Lipstick',
+        category: 'lip',
+        categoryName: 'Lips',
+        rating: 5.0,
+        reviews: 245,
+        price: 299000,
+        originalPrice: 299000,
+        discount: '',
+        badge: 'SIGNATURE',
+        badgeClass: 'bg-rose-600 text-white',
+        image: 'explore1.png',
+        images: ['explore1.png'],
+        colors: [{ name: '05 Classic Red', hex: '#9C1C1C' }],
+        description: 'Son thỏi đỏ kinh điển, sang trọng và bền màu.',
+        ingredients: 'Beeswax, Castor Oil...',
+        usage: 'Thoa trực tiếp hoặc dùng cọ.'
+      }
+    ];
+
+    const defaultBlogPosts = [
+      {
+        id: 'blog-1',
+        title: 'Top 3 Màu Son M.O.I Phù Hợp Nhất Cho Làn Da Việt Công Sở Hàng Ngày',
+        date: '20 Tháng 5, 2026',
+        time: '5 phút đọc',
+        tag: 'Beauty Tips',
+        image: '6.png',
+        desc: 'Khám phá ngay top 3 màu son M.O.I sang xịn mịn giúp chị em công sở luôn tự tin, rạng rỡ và tràn đầy năng lượng mỗi ngày làm việc.'
+      },
+      {
+        id: 'blog-2',
+        title: 'Bí Quyết Chọn Tone Cushion M.O.I Chuẩn Undertone Ấm Của Phụ Nữ Á Đông',
+        date: '18 Tháng 5, 2026',
+        time: '4 phút đọc',
+        tag: 'Xu Hướng',
+        image: '12.png',
+        desc: 'Hướng dẫn chi tiết cách xác định undertone ấm và cách chọn tone cushion M.O.I tôn vinh vẻ đẹp tự nhiên của phụ nữ Á Đông.'
+      },
+      {
+        id: 'blog-3',
+        title: 'Mùa Hè Nắng Nóng: Làm Sao Giữ Lớp Trang Điểm Lâu Trôi Tránh Bị Chảy Nền?',
+        date: '12 Tháng 5, 2026',
+        time: '6 phút đọc',
+        tag: 'Mẹo Làm Đẹp',
+        image: 'chaynen.png',
+        desc: 'Những bí quyết và mẹo khóa nền trang điểm bền bỉ suốt cả ngày dài năng động dưới thời tiết mùa hè oi bức cực hiệu quả.'
+      },
+      {
+        id: 'blog-4',
+        title: 'Cẩm Nang Trang Điểm Tự Nhiên Cho Bạn Nữ Mới Bắt Đầu (Chỉ 5 Bước Đơn Giản)',
+        date: '08 Tháng 5, 2026',
+        time: '7 phút đọc',
+        tag: 'Beauty Tips',
+        image: 'makeup.png',
+        desc: 'Bắt đầu hành trình làm đẹp đơn giản với 5 bước trang điểm tự nhiên nhẹ nhàng hàng ngày dành cho các bạn học sinh sinh viên.'
+      },
+      {
+        id: 'blog-5',
+        title: 'Hộp Quà Radiance Bundle: Sự Lựa Chọn Quà Tặng Sang Trọng, Đầy Ý Nghĩa',
+        date: '02 Tháng 5, 2026',
+        time: '5 phút đọc',
+        tag: 'Quà Tặng',
+        image: '11.png',
+        desc: 'Đánh giá hộp quà Radiance Bundle - bộ quà tặng tinh tế và đầy ý nghĩa dành tặng những người phụ nữ trân quý xung quanh bạn.'
+      }
+    ];
+
+    // Use the current product and blog data directly so the latest image assets are always shown.
+    const products = defaultProducts;
+    const blogPosts = defaultBlogPosts;
+
+    const quizQuestions = [
+      {
+        question: "1. What is your skin type?",
+        options: [
+          { text: "Oily or Combination Oily (Shiny forehead, large pores)", value: "oily" },
+          { text: "Dry (Flaky, feels tight after cleansing)", value: "dry" },
+          { text: "Normal (Balanced, healthy, rarely breaks out)", value: "normal" },
+          { text: "Sensitive (Easily turns red or gets irritated by products)", value: "sensitive" }
+        ]
+      },
+      {
+        question: "2. What is your main skin or makeup concern?",
+        options: [
+          { text: "High coverage (Acne scars, dark circles, spots)", value: "cover" },
+          { text: "Intense hydration and plump, youthful look", value: "moisture" },
+          { text: "Dramatic, clean eye makeup definitions", value: "eye" },
+          { text: "Striking, smooth, and defined lips highlight", value: "lips" }
+        ]
+      },
+      {
+        question: "3. What is your preferred makeup finish?",
+        options: [
+          { text: "Matte and long-lasting (Velvet finish)", value: "matte" },
+          { text: "Dewy, glowing, and natural shine (Glass finish)", value: "dewy" }
+        ]
+      }
+    ];
+
+    // ================= STATE MANAGEMENT =================
+    const state = {
+      currentView: 'home',
+      cart: JSON.parse(localStorage.getItem('moi_cart')) || [],
+      wishlist: JSON.parse(localStorage.getItem('moi_wishlist')) || [],
+      user: JSON.parse(localStorage.getItem('moi_user')) || null,
+      selectedProduct: null,
+      selectedColor: null,
+      
+      // Shop filters
+      shopFilters: {
+        category: 'all',
+        sort: 'default',
+        priceMax: 400000,
+        search: ''
+      },
+
+      // Quiz State
+      quiz: {
+        currentStep: 0,
+        answers: [],
+        recommendation: null
+      },
+
+      // Coupon Applied state
+      appliedCoupon: null
+    };
+
+    // ================= SYSTEM INITIALIZER =================
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      handleRouting();
+      window.addEventListener('hashchange', handleRouting);
+
+      updateCartBadges();
+      updateUserDisplay();
+      initAnnouncementSlider();
+
+      // Hook Newsletter
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Subscribed successfully! We have sent a 10% coupon to your email.', 'success');
+        e.target.reset();
+      });
+
+      // Hook Instant search
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        if(query.length > 1) {
+          window.location.hash = '#shop';
+          document.getElementById('shop-search').value = query;
+          state.shopFilters.search = query;
+          renderShopProducts();
+        }
+      });
+
+      // Toggle search bar
+      const searchToggleBtn = document.getElementById('search-toggle-btn');
+      const searchOverlay = document.getElementById('search-overlay');
+      const searchCloseBtn = document.getElementById('search-close-btn');
+
+      searchToggleBtn.addEventListener('click', () => {
+        searchOverlay.classList.toggle('max-h-0');
+        searchOverlay.classList.toggle('max-h-24');
+        searchOverlay.classList.toggle('opacity-0');
+        searchOverlay.classList.toggle('opacity-100');
+        if(!searchOverlay.classList.contains('opacity-0')) {
+          searchInput.focus();
+        }
+      });
+      searchCloseBtn.addEventListener('click', () => {
+        searchOverlay.classList.add('max-h-0');
+        searchOverlay.classList.remove('max-h-24');
+        searchOverlay.classList.add('opacity-0');
+        searchOverlay.classList.remove('opacity-100');
+        searchInput.value = '';
+      });
+
+      // Mobile Menu Trigger drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileDrawerOverlay = document.getElementById('mobile-drawer-overlay');
+      const mobileDrawerContent = document.getElementById('mobile-drawer-content');
+      const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+
+      const openDrawer = () => {
+        mobileDrawer.classList.remove('hidden');
+        setTimeout(() => {
+          mobileDrawerOverlay.classList.remove('opacity-0');
+          mobileDrawerContent.classList.remove('-translate-x-full');
+        }, 50);
+      };
+      const closeDrawer = () => {
+        mobileDrawerOverlay.classList.add('opacity-0');
+        mobileDrawerContent.classList.add('-translate-x-full');
+        setTimeout(() => {
+          mobileDrawer.classList.add('hidden');
+        }, 300);
+      };
+
+      mobileMenuBtn.addEventListener('click', openDrawer);
+      mobileDrawerClose.addEventListener('click', closeDrawer);
+      mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+      const drawerLinks = document.querySelectorAll('.mobile-nav-link');
+      drawerLinks.forEach(link => {
+        link.addEventListener('click', closeDrawer);
+      });
+    });
+
+    // ================= ROTATOR / ANNOUNCEMENTS =================
+    function initAnnouncementSlider() {
+      const announcements = [
+        "FREE SHIPPING ON ORDERS OVER 500K",
+        "20% OFF NEW PRODUCTS · CODE: MOI20",
+        "EXCLUSIVE GIFTS FOR ORDERS OVER 800K"
+      ];
+      let index = 0;
+      const el = document.getElementById('announcement-slider');
+      
+      setInterval(() => {
+        index = (index + 1) % announcements.length;
+        el.style.opacity = 0;
+        setTimeout(() => {
+          el.innerHTML = `
+            <span class="inline-flex items-center gap-1.5">
+              ${index === 0 ? '<i data-lucide="truck" class="w-4 h-4"></i>' : index === 1 ? '<i data-lucide="sparkles" class="w-4 h-4"></i>' : '<i data-lucide="gift" class="w-4 h-4"></i>'}
+              ${announcements[index]}
+            </span>
+          `;
+          lucide.createIcons();
+          el.style.opacity = 1;
+        }, 300);
+      }, 5000);
+    }
+
+    // ================= ROUTING CONTROLLER =================
+    function handleRouting() {
+      const hash = window.location.hash || '#home';
+      let view = 'home';
+      let paramId = null;
+
+      if (hash.startsWith('#shop')) {
+        view = 'shop';
+      } else if (hash.startsWith('#product-detail')) {
+        view = 'product-detail';
+        const urlParams = new URLSearchParams(hash.split('?')[1]);
+        paramId = urlParams.get('id');
+      } else if (hash === '#resources') {
+        view = 'resources';
+      } else if (hash === '#about') {
+        view = 'about';
+      } else if (hash === '#contact') {
+        view = 'contact';
+      } else if (hash === '#cart') {
+        view = 'cart';
+      } else if (hash === '#login') {
+        view = 'login';
+      }
+
+      state.currentView = view;
+
+      document.querySelectorAll('.view-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+
+      const activeSection = document.getElementById(`view-${view}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if(link.getAttribute('data-view') === view) {
+          link.classList.add('text-moiRose', 'border-moiRose');
+          link.classList.remove('text-moiText', 'border-transparent');
+        } else {
+          link.classList.remove('text-moiRose', 'border-moiRose');
+          link.classList.add('text-moiText', 'border-transparent');
+        }
+      });
+
+      window.scrollTo(0, 0);
+
+      if (view === 'home') {
+        renderHomepageFeatured();
+        renderHomepageBlogs();
+      } else if (view === 'shop') {
+        renderShopProducts();
+      } else if (view === 'product-detail') {
+        initProductDetailView(paramId);
+      } else if (view === 'resources') {
+        renderResourcesBlogs();
+        initQuizUI();
+      } else if (view === 'cart') {
+        renderCartView();
+      }
+    }
+
+    // ================= HOMEPAGE RENDERING =================
+    function renderHomepageFeatured() {
+      const container = document.getElementById('featured-products-grid');
+      let filtered = products;
+      if (state.shopFilters.category !== 'all') {
+        filtered = products.filter(p => p.category === state.shopFilters.category);
+      }
+      const items = filtered.slice(0, 8);
+      container.innerHTML = items.map(p => generateProductCardHtml(p)).join('');
+      lucide.createIcons();
+    }
+
+    function renderHomepageBlogs() {
+      const container = document.getElementById('home-blog-container');
+      container.innerHTML = blogPosts.map(b => generateBlogCardHtml(b)).join('');
+      lucide.createIcons();
+    }
+
+    function filterFeaturedProducts(category, buttonEl) {
+      state.shopFilters.category = category;
+      document.querySelectorAll('.featured-tab').forEach(btn => {
+        btn.classList.remove('bg-moiRose', 'text-white', 'shadow-sm');
+        btn.classList.add('hover:bg-moiPink/40', 'text-moiText');
+      });
+      buttonEl.classList.add('bg-moiRose', 'text-white', 'shadow-sm');
+      buttonEl.classList.remove('hover:bg-moiPink/40', 'text-moiText');
+      renderHomepageFeatured();
+    }
+
+    // ================= SHOP VIEW RENDERING =================
+       function renderShopProducts() {
+      const grid = document.getElementById('shop-products-grid');
+      const emptyState = document.getElementById('shop-empty-state');
+      
+      let filtered = [...products];
+
+      if (state.shopFilters.search) {
+        const query = state.shopFilters.search.toLowerCase();
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query)
+        );
+      }
+
+      if (state.shopFilters.category !== 'all') {
+        filtered = filtered.filter(p => p.category === state.shopFilters.category);
+      }
+
+      // Sort
+      if (state.shopFilters.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.shopFilters.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.shopFilters.sort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      document.getElementById('shop-product-count').textContent = filtered.length;
+
+      if(filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => generateProductCardHtml(p)).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function handleShopFilterChange() {
+      state.shopFilters.category = document.querySelector('input[name="shop-category"]:checked').value;
+      state.shopFilters.sort = document.getElementById('shop-sort').value;
+      state.shopFilters.priceMax = parseInt(document.getElementById('shop-price-max').value);
+      state.shopFilters.search = document.getElementById('shop-search').value;
+      state.shopFilters.priceMax = 2000000;
+      renderShopProducts();
+    }
+
+    function setShopCategoryFilter(category) {
+      state.shopFilters.category = category;
+      setTimeout(() => {
+        const input = document.querySelector(`input[name="shop-category"][value="${category}"]`);
+        if(input) {
+          input.checked = true;
+        }
+        handleShopFilterChange();
+      }, 100);
+    }
+
+    function updatePriceValue(value) {
+      document.getElementById('price-value').textContent = parseInt(value).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function clearShopFilters() {
+      document.querySelectorAll('input[name="shop-category"]').forEach(radio => {
+        radio.checked = radio.value === 'all';
+      });
+      document.getElementById('shop-sort').value = 'default';
+      document.getElementById('shop-price-max').value = 400000;
+      document.getElementById('price-value').textContent = '400,000đ';
+      document.getElementById('shop-search').value = '';
+      
+      state.shopFilters = {
+        category: 'all',
+        sort: 'default',
+        priceMax: 400000,
+        search: ''
+      };
+      renderShopProducts();
+    }
+
+    // ================= PRODUCT CARD COMPONENT BUILDER =================
+    function generateProductCardHtml(product) {
+      const starsHtml = Array.from({length: 5}, (_, i) => {
+        const isFilled = i < Math.floor(product.rating);
+        return `<i data-lucide="star" class="w-3 h-3 ${isFilled ? 'text-amber-400 fill-current' : 'text-gray-300'}"></i>`;
+      }).join('');
+
+      const discountTag = product.discount ? `<span class="absolute top-4 right-4 bg-moiRose text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">-${product.discount}</span>` : '';
+      const badgeTag = product.badge ? `<span class="absolute top-4 left-4 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full shadow-sm ${product.badgeClass}">${product.badge}</span>` : '';
+
+      return `
+        <div class="group bg-white rounded-2xl overflow-hidden border border-moiPink/15 shadow-premium hover:shadow-glow transform hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative">
+          <div class="relative aspect-square w-full bg-white overflow-hidden cursor-pointer" onclick="viewProductDetail('${product.id}')">
+            <img src="assets/${product.image}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            ${badgeTag}
+            ${discountTag}
+          </div>
+          <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
+            <div class="space-y-1">
+              <span class="text-[9px] font-bold tracking-widest text-moiBronze uppercase">${product.code}</span>
+              <h3 class="text-xs sm:text-sm font-semibold text-moiText group-hover:text-moiRose transition-colors cursor-pointer line-clamp-1" onclick="viewProductDetail('${product.id}')">
+                ${product.name}
+              </h3>
+              <div class="flex items-center gap-1">
+                <div class="flex">${starsHtml}</div>
+                <span class="text-[9px] text-moiText/40 font-semibold">(${product.reviews})</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-moiPink/10">
+              <div class="flex flex-col">
+                <span class="text-xs sm:text-sm font-bold text-moiRose">${product.price.toLocaleString('vi-VN')}đ</span>
+                ${product.originalPrice !== product.price ? `<span class="text-[9px] text-moiText/40 line-through font-semibold">${product.originalPrice.toLocaleString('vi-VN')}đ</span>` : ''}
+              </div>
+              <button onclick="quickAddToCart('${product.id}')" class="bg-moiRose hover:bg-moiRose/90 text-white p-1.5 sm:p-2 rounded-xl transition-all duration-300 shadow-sm flex items-center justify-center gap-1 text-xs font-semibold px-2 sm:px-3 uppercase tracking-wider">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline lg:hidden xl:inline">Add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function generateBlogCardHtml(blog) {
+      return `
+        <article class="bg-white rounded-2xl overflow-hidden border border-moiPink/20 shadow-premium hover:shadow-glow transform hover:-translate-y-1 transition-all duration-300 flex flex-col h-full justify-between">
+          <div class="relative aspect-video w-full overflow-hidden bg-moiPink/20">
+            <img src="assets/${blog.image}" alt="${blog.title}" class="w-full h-full object-cover">
+            <span class="absolute top-4 left-4 bg-moiRose text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">${blog.tag}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-[10px] font-bold text-moiText/40 uppercase">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${blog.date}
+                <span class="text-moiPink/50">•</span>
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${blog.time}
+              </div>
+              <h3 class="text-base font-bold text-moiText line-clamp-2 hover:text-moiRose transition-colors cursor-pointer" onclick="viewBlogDetails('${blog.id}')">
+                ${blog.title}
+              </h3>
+              <p class="text-xs text-moiText/60 leading-relaxed font-light line-clamp-3">${blog.desc}</p>
+            </div>
+            <button onclick="viewBlogDetails('${blog.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-moiBronze hover:text-moiRose transition-colors uppercase tracking-wider pt-2 border-t border-moiPink/10">
+              Read more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // ================= PRODUCT DETAIL RENDERING =================
+    function initProductDetailView(productId) {
+      const product = products.find(p => p.id === productId);
+      if(!product) {
+        window.location.hash = '#shop';
+        return;
+      }
+
+      state.selectedProduct = product;
+      state.selectedColor = product.colors.length > 0 ? product.colors[0] : null;
+
+      document.getElementById('detail-breadcrumb-category').textContent = product.categoryName;
+      document.getElementById('detail-breadcrumb-name').textContent = product.name;
+      document.getElementById('detail-code').textContent = product.code;
+      document.getElementById('detail-name').textContent = product.name;
+      document.getElementById('detail-review-count').textContent = product.reviews;
+      document.getElementById('detail-price').textContent = product.price.toLocaleString('vi-VN') + 'đ';
+      
+      const originalPriceEl = document.getElementById('detail-original-price');
+      const discountTagEl = document.getElementById('detail-discount-tag');
+      
+      if(product.originalPrice !== product.price) {
+        originalPriceEl.textContent = product.originalPrice.toLocaleString('vi-VN') + 'đ';
+        originalPriceEl.classList.remove('hidden');
+        discountTagEl.textContent = `-${product.discount}`;
+        discountTagEl.classList.remove('hidden');
+      } else {
+        originalPriceEl.classList.add('hidden');
+        discountTagEl.classList.add('hidden');
+      }
+
+      const badgeEl = document.getElementById('detail-badge');
+      if(product.badge) {
+        badgeEl.textContent = product.badge;
+        badgeEl.className = `absolute top-4 left-4 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider ${product.badgeClass}`;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      const starsContainer = document.getElementById('detail-stars');
+      starsContainer.innerHTML = Array.from({length: 5}, (_, i) => {
+        const isFilled = i < Math.floor(product.rating);
+        return `<i data-lucide="star" class="w-4 h-4 ${isFilled ? 'text-amber-400 fill-current' : 'text-gray-300'}"></i>`;
+      }).join('');
+
+      document.getElementById('detail-description').textContent = product.description;
+      document.getElementById('detail-ingredients').textContent = product.ingredients;
+      document.getElementById('detail-usage').textContent = product.usage;
+      document.getElementById('detail-qty').value = 1;
+
+      const mainImg = document.getElementById('detail-main-img');
+      mainImg.src = product.image && product.image.startsWith('assets/') ? product.image : ('assets/' + product.image);
+
+      const thumbContainer = document.getElementById('detail-thumbnails');
+      if(product.images && product.images.length > 0) {
+        thumbContainer.innerHTML = product.images.map((img, i) => `
+          <button onclick="setDetailMainImage('${img}', this)" class="w-16 h-16 rounded-xl overflow-hidden border-2 bg-white flex-shrink-0 transition-all ${i === 0 ? 'border-moiRose' : 'border-moiPink/20'}">
+            <img src="assets/${img}" alt="Thumbnail ${i}" class="w-full h-full object-cover">
+          </button>
+        `).join('');
+        thumbContainer.classList.remove('hidden');
+      } else {
+        thumbContainer.classList.add('hidden');
+      }
+
+      const colorSection = document.getElementById('detail-color-section');
+      const swatchesContainer = document.getElementById('detail-color-swatches');
+      
+      if(product.colors && product.colors.length > 0) {
+        colorSection.classList.remove('hidden');
+        document.getElementById('detail-selected-color-name').textContent = state.selectedColor.name;
+        
+        swatchesContainer.innerHTML = product.colors.map((c, i) => `
+          <button onclick="selectDetailColor('${c.name}', '${c.hex}', this)" class="w-8 h-8 rounded-full border-2 focus:outline-none transition-all ${i === 0 ? 'border-moiRose scale-110 shadow-sm' : 'border-transparent hover:scale-105'}" style="background-color: ${c.hex}" title="${c.name}"></button>
+        `).join('');
+      } else {
+        colorSection.classList.add('hidden');
+      }
+
+      const relatedGrid = document.getElementById('detail-related-grid');
+      const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      if(related.length > 0) {
+        relatedGrid.innerHTML = related.map(p => generateProductCardHtml(p)).join('');
+      } else {
+        const fallback = products.filter(p => p.id !== product.id).slice(0, 4);
+        relatedGrid.innerHTML = fallback.map(p => generateProductCardHtml(p)).join('');
+      }
+
+      closeAllDetailAccordions();
+      lucide.createIcons();
+    }
+
+    function viewProductDetail(productId) {
+      window.location.hash = `#product-detail?id=${productId}`;
+    }
+
+    function setDetailMainImage(src, btnEl) {
+      const finalSrc = src && src.startsWith('assets/') ? src : ('assets/' + src);
+      document.getElementById('detail-main-img').src = finalSrc;
+      btnEl.parentNode.querySelectorAll('button').forEach(btn => btn.classList.remove('border-moiRose'));
+      btnEl.classList.add('border-moiRose');
+    }
+
+    function selectDetailColor(name, hex, btnEl) {
+      state.selectedColor = { name, hex };
+      document.getElementById('detail-selected-color-name').textContent = name;
+      btnEl.parentNode.querySelectorAll('button').forEach(btn => btn.classList.remove('border-moiRose', 'scale-110', 'shadow-sm'));
+      btnEl.classList.add('border-moiRose', 'scale-110', 'shadow-sm');
+    }
+
+    function changeDetailQty(amount) {
+      const qtyEl = document.getElementById('detail-qty');
+      let val = parseInt(qtyEl.value) + amount;
+      if (val < 1) val = 1;
+      if (val > 10) val = 10;
+      qtyEl.value = val;
+    }
+
+    // ================= DETAIL ACCORDIONS =================
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById(`${id}-icon`);
+      
+      if (content.style.maxHeight) {
+        content.style.maxHeight = null;
+        icon.classList.remove('rotate-180');
+      } else {
+        closeAllDetailAccordions();
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function closeAllDetailAccordions() {
+      ['acc-desc', 'acc-ingred', 'acc-usage'].forEach(id => {
+        const el = document.getElementById(id);
+        const icon = document.getElementById(`${id}-icon`);
+        if(el && icon) {
+          el.style.maxHeight = null;
+          icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // ================= RESOURCES VIEW: BLOGS & QUIZ =================
+    function renderResourcesBlogs() {
+      const container = document.getElementById('resources-blog-container');
+      container.innerHTML = blogPosts.map(b => generateBlogCardHtml(b)).join('');
+      lucide.createIcons();
+    }
+
+    function viewBlogDetails(blogId) {
+      const blog = blogPosts.find(b => b.id === blogId);
+      if(blog) {
+        showToast(`Showing beauty guide: ${blog.title}`, 'info');
+      }
+    }
+
+    // Quiz UI and Calculation
+    function initQuizUI() {
+      const intro = document.getElementById('quiz-intro');
+      const steps = document.getElementById('quiz-steps');
+      const result = document.getElementById('quiz-result');
+
+      intro.classList.remove('hidden');
+      steps.classList.add('hidden');
+      result.classList.add('hidden');
+    }
+
+    function startQuiz() {
+      state.quiz.currentStep = 0;
+      state.quiz.answers = [];
+      state.quiz.recommendation = null;
+      
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-steps').classList.remove('hidden');
+
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const stepIdx = state.quiz.currentStep;
+      const q = quizQuestions[stepIdx];
+      
+      document.getElementById('quiz-step-indicator').textContent = `QUESTION ${stepIdx + 1}/${quizQuestions.length}`;
+      const percent = Math.round(((stepIdx + 1) / quizQuestions.length) * 100);
+      document.getElementById('quiz-progress-percent').textContent = `${percent}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+      document.getElementById('quiz-question-title').textContent = q.question;
+
+      const container = document.getElementById('quiz-options-container');
+      const savedAns = state.quiz.answers[stepIdx];
+
+      container.innerHTML = q.options.map(opt => {
+        const isSelected = savedAns === opt.value;
+        return `
+          <button onclick="selectQuizOption('${opt.value}')" class="w-full text-left p-5 rounded-2xl border text-sm font-semibold transition-all duration-300 ${isSelected ? 'bg-moiRose text-white border-moiRose shadow-sm scale-[1.01]' : 'bg-moiBackground hover:bg-moiPink/20 text-moiText border-moiPink/30'}">
+            ${opt.text}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-prev-btn').disabled = stepIdx === 0;
+      document.getElementById('quiz-next-btn').disabled = !savedAns;
+      
+      if(stepIdx === quizQuestions.length - 1 && savedAns) {
+        document.getElementById('quiz-next-btn').innerHTML = `View Results <i data-lucide="check" class="w-4 h-4"></i>`;
+      } else {
+        document.getElementById('quiz-next-btn').innerHTML = `Next <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function selectQuizOption(value) {
+      state.quiz.answers[state.quiz.currentStep] = value;
+      document.getElementById('quiz-next-btn').disabled = false;
+      renderQuizStep();
+    }
+
+    function prevQuizStep() {
+      if(state.quiz.currentStep > 0) {
+        state.quiz.currentStep--;
+        renderQuizStep();
+      }
+    }
+
+    function nextQuizStep() {
+      if(state.quiz.currentStep < quizQuestions.length - 1) {
+        state.quiz.currentStep++;
+        renderQuizStep();
+      } else {
+        calculateQuizRecommendation();
+      }
+    }
+
+    function calculateQuizRecommendation() {
+      const answers = state.quiz.answers;
+      let recId = 'lip-1'; // default
+
+      if (answers[1] === 'moisture') {
+        recId = 'skin-1';
+      } else if (answers[1] === 'cover') {
+        recId = 'face-1';
+      } else if (answers[1] === 'eye') {
+        recId = 'eye-1';
+      } else if (answers[1] === 'lips') {
+        recId = 'lip-1';
+      } else if (answers[0] === 'oily' && answers[2] === 'matte') {
+        recId = 'face-1';
+      } else if (answers[2] === 'dewy') {
+        recId = 'face-2';
+      }
+
+      const product = products.find(p => p.id === recId);
+      
+      document.getElementById('quiz-steps').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      document.getElementById('quiz-rec-img').src = product.image;
+      document.getElementById('quiz-rec-code').textContent = product.code;
+      document.getElementById('quiz-rec-name').textContent = product.name;
+      document.getElementById('quiz-rec-desc').textContent = product.description;
+      document.getElementById('quiz-rec-price').textContent = product.price.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('quiz-rec-link').href = `#product-detail?id=${product.id}`;
+
+      let analysisText = "";
+      if(answers[0] === 'oily') {
+        analysisText = "For oily skin, optimal sebum control foundation is critical. We recommend starting with this essential solution:";
+      } else if(answers[0] === 'dry') {
+        analysisText = "Your dry skin requires deep, intense hydration boosters. We highly recommend this routine:";
+      } else {
+        analysisText = "We curated this specific recommendation based on your choices to reveal your natural glowing face:";
+      }
+      document.getElementById('quiz-analysis-text').textContent = analysisText;
+
+      lucide.createIcons();
+      showToast('Skin Quiz analysis complete!', 'success');
+    }
+
+    // ================= CART STATE ACTIONS & VIEWS =================
+    function updateCartBadges() {
+      const badge = document.getElementById('cart-badge');
+      const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = count;
+    }
+
+    function saveCartToStorage() {
+      localStorage.setItem('moi_cart', JSON.stringify(state.cart));
+      updateCartBadges();
+    }
+
+    function quickAddToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if(!product) return;
+      const variantName = product.colors.length > 0 ? product.colors[0].name : 'Default';
+      addToCart(product, 1, variantName);
+    }
+
+    function addDetailToCart() {
+      const product = state.selectedProduct;
+      if(!product) return;
+      const qty = parseInt(document.getElementById('detail-qty').value) || 1;
+      const variantName = state.selectedColor ? state.selectedColor.name : 'Default';
+      addToCart(product, qty, variantName);
+    }
+
+    function buyDetailNow() {
+      addDetailToCart();
+      window.location.hash = '#cart';
+    }
+
+    function addToCart(product, qty, variantName) {
+      const existing = state.cart.find(item => item.id === product.id && item.variant === variantName);
+      if(existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          code: product.code,
+          price: product.price,
+          image: product.image,
+          variant: variantName,
+          qty: qty
+        });
+      }
+      saveCartToStorage();
+      showToast(`Added ${qty}x ${product.name} to cart successfully!`, 'success');
+    }
+
+    function changeCartItemQty(index, amount) {
+      const item = state.cart[index];
+      if(!item) return;
+
+      item.qty += amount;
+      if(item.qty < 1) {
+        state.cart.splice(index, 1);
+      }
+      saveCartToStorage();
+      renderCartView();
+    }
+
+    // Remove single cart item
+    function removeCartItem(index) {
+      const item = state.cart[index];
+      if(item) {
+        state.cart.splice(index, 1);
+        saveCartToStorage();
+        renderCartView();
+        showToast('Removed item from cart', 'info');
+      }
+    }
+
+    function clearEntireCart() {
+      if(state.cart.length > 0) {
+        state.cart = [];
+        saveCartToStorage();
+        renderCartView();
+        showToast('Your cart has been cleared', 'info');
+      }
+    }
+
+    // ================= CART VIEW SUMMARY & COUPONS =================
+    function renderCartView() {
+      const container = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('cart-empty-state');
+      const panel = document.getElementById('cart-summary-panel');
+
+      if(state.cart.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        panel.classList.add('hidden');
+        document.getElementById('cart-subtotal').textContent = '0đ';
+        document.getElementById('cart-total').textContent = '0đ';
+        document.getElementById('shipping-progress-percent').textContent = '0%';
+        document.getElementById('shipping-progress-bar').style.width = '0%';
+        document.getElementById('shipping-progress-text').textContent = 'Add items to receive free shipping';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      panel.classList.remove('hidden');
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex items-center gap-4 py-4">
+          <img src="assets/${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl bg-moiBackground border border-moiPink/10">
+          <div class="flex-1 space-y-1">
+            <span class="text-[9px] font-bold text-moiBronze uppercase tracking-wider">${item.code}</span>
+            <h4 class="text-xs font-semibold text-moiText line-clamp-1">${item.name}</h4>
+            <p class="text-[10px] text-moiText/50 font-bold uppercase">Color: <span class="text-moiRose">${item.variant}</span></p>
+            <p class="text-xs font-bold text-moiRose md:hidden">${item.price.toLocaleString('vi-VN')}đ</p>
+          </div>
+          <div class="hidden md:block text-right">
+            <p class="text-xs font-bold text-moiText">${item.price.toLocaleString('vi-VN')}đ</p>
+          </div>
+          <div class="flex items-center border border-moiPink/30 rounded-lg bg-white h-9">
+            <button onclick="changeCartItemQty(${idx}, -1)" class="w-8 h-full flex items-center justify-center text-moiText/60 hover:text-moiRose font-bold focus:outline-none">-</button>
+            <span class="w-6 text-center text-xs font-bold text-moiText select-none">${item.qty}</span>
+            <button onclick="changeCartItemQty(${idx}, 1)" class="w-8 h-full flex items-center justify-center text-moiText/60 hover:text-moiRose font-bold focus:outline-none">+</button>
+          </div>
+          <div class="text-right min-w-[70px]">
+            <p class="text-xs font-bold text-moiRose">${(item.price * item.qty).toLocaleString('vi-VN')}đ</p>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-moiText/40 hover:text-moiRose p-1 focus:outline-none" title="Remove">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      calculateCartTotals();
+      lucide.createIcons();
+    }
+
+    function calculateCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      let shipping = subtotal >= 500000 ? 0 : 30000;
+      let discount = 0;
+      const discountRow = document.getElementById('cart-discount-row');
+      
+      if(state.appliedCoupon === 'MOI20') {
+        discount = Math.round(subtotal * 0.20);
+        document.getElementById('cart-discount').textContent = `-${discount.toLocaleString('vi-VN')}đ`;
+        discountRow.classList.remove('hidden');
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      const total = subtotal - discount + shipping;
+
+      document.getElementById('cart-subtotal').textContent = subtotal.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Free' : shipping.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('cart-total').textContent = total.toLocaleString('vi-VN') + 'đ';
+
+      const shippingProgressPercent = document.getElementById('shipping-progress-percent');
+      const shippingProgressBar = document.getElementById('shipping-progress-bar');
+      const shippingProgressText = document.getElementById('shipping-progress-text');
+
+      if(subtotal >= 500000) {
+        shippingProgressPercent.textContent = '100%';
+        shippingProgressBar.style.width = '100%';
+        shippingProgressText.textContent = 'Your order is eligible for FREE SHIPPING!';
+      } else {
+        const remaining = 500000 - subtotal;
+        const progress = Math.round((subtotal / 500000) * 100);
+        shippingProgressPercent.textContent = `${progress}%`;
+        shippingProgressBar.style.width = `${progress}%`;
+        shippingProgressText.innerHTML = `Add <strong class="text-moiRose font-bold">${remaining.toLocaleString('vi-VN')}đ</strong> more for FREE SHIPPING`;
+      }
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('cart-coupon-input').value.toUpperCase().trim();
+      const msgEl = document.getElementById('coupon-message');
+
+      if (code === 'MOI20') {
+        state.appliedCoupon = 'MOI20';
+        msgEl.textContent = 'Applied MOI20 successfully! 20% off applied.';
+        msgEl.className = 'text-[10px] font-bold mt-1.5 text-emerald-600';
+        msgEl.classList.remove('hidden');
+        calculateCartTotals();
+        showToast('Applied 20% discount', 'success');
+      } else if (code.length === 0) {
+        state.appliedCoupon = null;
+        msgEl.classList.add('hidden');
+        calculateCartTotals();
+      } else {
+        msgEl.textContent = 'Invalid or expired coupon code.';
+        msgEl.className = 'text-[10px] font-bold mt-1.5 text-moiRose';
+        msgEl.classList.remove('hidden');
+        state.appliedCoupon = null;
+        calculateCartTotals();
+      }
+    }
+
+    // ================= CHECKOUT DIALOG WINDOW =================
+    function openCheckoutModal() {
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      let shipping = subtotal >= 500000 ? 0 : 30000;
+      let discount = state.appliedCoupon === 'MOI20' ? Math.round(subtotal * 0.20) : 0;
+      const total = subtotal - discount + shipping;
+
+      document.getElementById('checkout-total-val').textContent = total.toLocaleString('vi-VN') + 'đ';
+      
+      if(state.user) {
+        document.getElementById('checkout-name').value = state.user.name;
+        document.getElementById('checkout-phone').value = '0901234567';
+        document.getElementById('checkout-address').value = '123 Ton Duc Thang Street';
+      }
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-form').reset();
+    }
+
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('checkout-name').value;
+      const phone = document.getElementById('checkout-phone').value;
+      const address = document.getElementById('checkout-address').value;
+      const city = document.getElementById('checkout-city').value;
+      const district = document.getElementById('checkout-district').value;
+
+      closeCheckoutModal();
+
+      const orderId = 'MOI-' + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('success-order-id').textContent = '#' + orderId;
+      document.getElementById('success-modal').classList.remove('hidden');
+
+      // Calculate total order amount
+      let subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      let shipping = subtotal > 500000 ? 0 : 35000;
+      let discountVal = 0;
+      if (state.appliedCoupon) {
+        discountVal = state.appliedCoupon.type === 'percent' ? subtotal * state.appliedCoupon.value / 100 : state.appliedCoupon.value;
+      }
+      const total = subtotal + shipping - discountVal;
+
+      // Save order to localStorage
+      const orders = JSON.parse(localStorage.getItem('moi_orders')) || [];
+      const newOrder = {
+        id: orderId,
+        customer: name,
+        phone: phone,
+        address: `${address}, ${district}, ${city}`,
+        products: state.cart.map(item => `${item.name} (x${item.quantity})`).join(', '),
+        total: total,
+        status: 'Pending',
+        date: new Date().toLocaleDateString('vi-VN'),
+        timestamp: Date.now()
+      };
+      orders.push(newOrder);
+      localStorage.setItem('moi_orders', JSON.stringify(orders));
+      
+      state.cart = [];
+      saveCartToStorage();
+      renderCartView();
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+      window.location.hash = '#home';
+    }
+
+    // ================= CONTACT FORM SUBMIT =================
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      showToast(`Message sent successfully! Thank you ${name}, M.O.I will reach out soon.`, 'success');
+      document.getElementById('contact-form').reset();
+    }
+
+    // Footer Subscribe Submit
+    function handleFooterSubscribeSubmit(event) {
+      event.preventDefault();
+      showToast('Subscribed to newsletter successfully!', 'success');
+      event.target.reset();
+    }
+
+    // ================= LOGIN & REGISTER TAB SWITCHER =================
+    function switchLoginTab(tab) {
+      const loginTabBtn = document.getElementById('tab-login-btn');
+      const regTabBtn = document.getElementById('tab-register-btn');
+      const loginForm = document.getElementById('login-form-container');
+      const regForm = document.getElementById('register-form-container');
+
+      if(tab === 'login') {
+        loginTabBtn.classList.add('border-moiRose', 'text-moiRose');
+        loginTabBtn.classList.remove('border-transparent', 'text-moiText/40');
+        regTabBtn.classList.remove('border-moiRose', 'text-moiRose');
+        regTabBtn.classList.add('border-transparent', 'text-moiText/40');
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+      } else {
+        regTabBtn.classList.add('border-moiRose', 'text-moiRose');
+        regTabBtn.classList.remove('border-transparent', 'text-moiText/40');
+        loginTabBtn.classList.remove('border-moiRose', 'text-moiRose');
+        loginTabBtn.classList.add('border-transparent', 'text-moiText/40');
+        regForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const nickname = email.split('@')[0];
+
+      state.user = {
+        email: email,
+        name: nickname.charAt(0).toUpperCase() + nickname.slice(1)
+      };
+
+      localStorage.setItem('moi_user', JSON.stringify(state.user));
+      updateUserDisplay();
+      showToast(`Welcome back, ${state.user.name}!`, 'success');
+      window.location.hash = '#home';
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+
+      state.user = {
+        email: email,
+        name: name
+      };
+
+      localStorage.setItem('moi_user', JSON.stringify(state.user));
+      updateUserDisplay();
+      showToast(`Account created successfully!`, 'success');
+      window.location.hash = '#home';
+    }
+
+    function updateUserDisplay() {
+      const display = document.getElementById('username-display');
+      if (state.user) {
+        display.textContent = state.user.name;
+      } else {
+        display.textContent = "Login";
+      }
+    }
+
+    // ================= TOAST NOTIFICATION CONTAINER =================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let borderCol = 'border-moiBronze';
+      if(type === 'success') {
+        borderCol = 'border-emerald-500';
+      } else if (type === 'error') {
+        borderCol = 'border-rose-600';
+      }
+
+      toast.className = `flex items-center gap-3 bg-white text-moiText border-l-4 ${borderCol} p-4 rounded-xl shadow-premium border border-moiPink/10 text-xs font-semibold tracking-wide pointer-events-auto transition-all duration-300 opacity-0 translate-y-2 max-w-sm`;
+      toast.innerHTML = `
+        ${type === 'success' ? '<i data-lucide="check-circle" class="text-emerald-500 w-4.5 h-4.5 flex-shrink-0"></i>' : type === 'error' ? '<i data-lucide="alert-triangle" class="text-rose-600 w-4.5 h-4.5 flex-shrink-0"></i>' : '<i data-lucide="info" class="text-moiBronze w-4.5 h-4.5 flex-shrink-0"></i>'}
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 4000);
+    }
+
+    // ================= SCROLL AND UTILITIES =================
+    function scrollToElement(id) {
+      const el = document.getElementById(id);
+      if(el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
